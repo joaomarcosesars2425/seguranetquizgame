@@ -264,15 +264,33 @@
 
     .player-input-box {
       background: var(--surface-soft);
-      border: 1px solid var(--border-light);
+      border: 1.5px solid var(--border-light);
       border-radius: var(--radius-lg);
       padding: 16px 20px;
       margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .player-input-box.is-valid {
+      border-color: var(--sn-green);
+      background: #f0fdf4;
+    }
+
+    .player-input-box.is-invalid {
+      border-color: var(--sn-red);
+      background: #fef2f2;
+    }
+
+    .player-input-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      width: 100%;
     }
 
     .player-input-box label {
@@ -282,6 +300,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .req-star {
+      color: var(--sn-red);
+      font-weight: 900;
     }
 
     .player-input-box input {
@@ -301,6 +324,32 @@
     .player-input-box input:focus {
       border-color: var(--sn-blue);
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    .player-input-box.is-valid input {
+      border-color: var(--sn-green);
+    }
+
+    .player-input-box.is-invalid input {
+      border-color: var(--sn-red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+    }
+
+    .name-status-hint {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .player-input-box.is-valid .name-status-hint {
+      color: var(--sn-green-dark);
+    }
+
+    .player-input-box.is-invalid .name-status-hint {
+      color: var(--sn-red);
     }
 
     .section-heading {
@@ -964,24 +1013,31 @@
           <div class="logo-shield">🛡️</div>
           <div class="logo-text">Segura<span>Net</span> Quiz Game</div>
         </div>
-        <h1 class="welcome-title">Desafio de Cidadania Digital — 3.º Ciclo</h1>
+        <h1 class="welcome-title">Desafio de Segurança Digital — 3.º Ciclo</h1>
         <p class="welcome-desc">
-          Testa os teus conhecimentos sobre segurança online, privacidade, palavras-passe, ciberbullying, phishing e direitos de autor. Seleciona o teu ano de escolaridade para iniciar!
+          Testa os teus conhecimentos sobre segurança online, privacidade, palavras-passe, ciberbullying, phishing e direitos de autor. Escreve o teu nome e seleciona o teu ano de escolaridade para iniciar!
         </p>
       </div>
 
-      <div class="player-input-box">
-        <label for="inputPlayerName">🧑‍🎓 Nome ou Alcunha do Aluno (opcional):</label>
-        <input
-          id="inputPlayerName"
-          type="text"
-          maxlength="24"
-          placeholder="Escreve o teu nome ou alcunha..."
-          autocomplete="off"
-        />
+      <div class="player-input-box" id="playerInputBox">
+        <div class="player-input-row">
+          <label for="inputPlayerName">🧑‍🎓 Nome do Aluno <span class="req-star" aria-hidden="true">*</span>:</label>
+          <input
+            id="inputPlayerName"
+            type="text"
+            maxlength="24"
+            required
+            aria-required="true"
+            placeholder="Escreve o teu nome (obrigatório)..."
+            autocomplete="off"
+          />
+        </div>
+        <div id="nameStatusHint" class="name-status-hint">
+          ℹ️ Campo obrigatório (mínimo 2 caracteres) para registar a tua pontuação.
+        </div>
       </div>
 
-      <div class="section-heading">📚 1. Escolhe o teu Ano de Escolaridade:</div>
+      <div class="section-heading">📚 Escolhe o teu Ano de Escolaridade <span class="req-star" aria-hidden="true">*</span>:</div>
       <div class="grade-cards-grid" id="gradeCardsGrid">
         <!-- Cartão 7.º Ano -->
         <button type="button" class="grade-card" data-grade="7">
@@ -1039,7 +1095,7 @@
       </div>
 
       <button id="btnStartQuiz" type="button" class="btn-primary" disabled>
-        🚀 Seleciona primeiro o teu ano de escolaridade
+        🚀 Escreve o teu nome e escolhe o ano de escolaridade
       </button>
     </section>
 
@@ -1789,9 +1845,13 @@
     const screenQuiz = document.getElementById("screenQuiz");
     const screenEnd = document.getElementById("screenEnd");
 
+    const playerInputBox = document.getElementById("playerInputBox");
     const inputPlayerName = document.getElementById("inputPlayerName");
+    const nameStatusHint = document.getElementById("nameStatusHint");
     const gradeCardsGrid = document.getElementById("gradeCardsGrid");
     const btnStartQuiz = document.getElementById("btnStartQuiz");
+
+    let nameWasTouched = false;
 
     const compBadge = document.getElementById("compBadge");
     const qCounterText = document.getElementById("qCounterText");
@@ -1856,8 +1916,69 @@
     }
 
     /* ========================================================================
-       7. ECRÃ DE ENTRADA: SELEÇÃO DO ANO DE ESCOLARIDADE (7.º, 8.º OU 9.º)
+       7. ECRÃ DE ENTRADA: NOME OBRIGATÓRIO + SELEÇÃO DO ANO (7.º, 8.º OU 9.º)
        ======================================================================== */
+    function isPlayerNameValid() {
+      return inputPlayerName.value.trim().length >= 2;
+    }
+
+    function updateNameValidationUI(forceError = false) {
+      const trimmedLen = inputPlayerName.value.trim().length;
+      const valid = trimmedLen >= 2;
+
+      playerInputBox.classList.remove("is-valid", "is-invalid");
+
+      if (valid) {
+        playerInputBox.classList.add("is-valid");
+        nameStatusHint.textContent = "✅ Nome válido! Pronto para avançar.";
+      } else if (forceError || nameWasTouched) {
+        playerInputBox.classList.add("is-invalid");
+        nameStatusHint.textContent = trimmedLen === 0
+          ? "⚠️ O preenchimento do nome é obrigatório para iniciar o jogo."
+          : "⚠️ Escreve pelo menos 2 caracteres para o teu nome ou alcunha.";
+      } else {
+        nameStatusHint.textContent = "ℹ️ Campo obrigatório (mínimo 2 caracteres) para registar a tua pontuação.";
+      }
+    }
+
+    function updateStartButtonState() {
+      const hasName = isPlayerNameValid();
+      const hasGrade = Boolean(gameState.selectedGrade);
+
+      btnStartQuiz.disabled = !(hasName && hasGrade);
+
+      if (hasName && hasGrade) {
+        btnStartQuiz.textContent = `🚀 Iniciar Missão SeguraNet — ${gameState.selectedGrade}.º Ano (10:00)`;
+      } else if (!hasName && !hasGrade) {
+        btnStartQuiz.textContent = "🚀 Escreve o teu nome e escolhe o ano de escolaridade";
+      } else if (!hasName) {
+        btnStartQuiz.textContent = "✍️ Escreve primeiro o teu nome para começar";
+      } else {
+        btnStartQuiz.textContent = "📚 Escolhe o teu ano de escolaridade (7.º, 8.º ou 9.º)";
+      }
+    }
+
+    inputPlayerName.addEventListener("input", () => {
+      if (inputPlayerName.value.trim().length > 0) {
+        nameWasTouched = true;
+      }
+      updateNameValidationUI(false);
+      updateStartButtonState();
+    });
+
+    inputPlayerName.addEventListener("blur", () => {
+      nameWasTouched = true;
+      updateNameValidationUI(false);
+      updateStartButtonState();
+    });
+
+    inputPlayerName.addEventListener("keydown", (ev) => {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        attemptStartQuiz();
+      }
+    });
+
     gradeCardsGrid.addEventListener("click", (ev) => {
       const card = ev.target.closest(".grade-card");
       if (!card) return;
@@ -1878,17 +1999,33 @@
         }
       });
 
-      btnStartQuiz.disabled = false;
-      btnStartQuiz.textContent = `🚀 Iniciar Quiz do ${chosenGrade}.º Ano (10:00)`;
+      updateStartButtonState();
+
+      if (!isPlayerNameValid()) {
+        inputPlayerName.focus();
+      }
     });
 
-    btnStartQuiz.addEventListener("click", () => {
-      if (!gameState.selectedGrade) {
-        showToast("Seleciona primeiro o teu ano de escolaridade (7.º, 8.º ou 9.º Ano)!");
+    function attemptStartQuiz() {
+      nameWasTouched = true;
+      updateNameValidationUI(true);
+      updateStartButtonState();
+
+      if (!isPlayerNameValid()) {
+        showToast("⚠️ Escreve o teu nome ou alcunha (mínimo 2 caracteres) antes de começar!");
+        inputPlayerName.focus();
         return;
       }
+
+      if (!gameState.selectedGrade) {
+        showToast("📚 Seleciona primeiro o teu ano de escolaridade (7.º, 8.º ou 9.º Ano)!");
+        return;
+      }
+
       startNewGame();
-    });
+    }
+
+    btnStartQuiz.addEventListener("click", attemptStartQuiz);
 
     btnSound.addEventListener("click", () => {
       const muted = SoundEngine.toggle();
@@ -1907,9 +2044,14 @@
        8. ARRANQUE E CONTROLO DA PARTIDA
        ======================================================================== */
     function startNewGame() {
+      const validatedName = inputPlayerName.value.trim();
+      if (validatedName.length < 2 || !gameState.selectedGrade) {
+        attemptStartQuiz();
+        return;
+      }
+
       SoundEngine.tap();
-      const rawName = inputPlayerName.value.trim();
-      gameState.playerName = rawName.length > 0 ? rawName : `Aluno ${gameState.selectedGrade}.º Ano`;
+      gameState.playerName = validatedName;
 
       const gradePool = QUESTION_BANK[gameState.selectedGrade] || QUESTION_BANK[7];
       // Baralha a ordem das 12 perguntas e baralha também a ordem das 4 opções em cada pergunta
@@ -2260,12 +2402,12 @@
 
     document.getElementById("btnReplaySame").addEventListener("click", () => {
       startNewGame();
-    });
-
-    document.getElementById("btnSwitchGrade").addEventListener("click", () => {
+    btnSwitchGrade.addEventListener("click", () => {
       SoundEngine.tap();
       screenEnd.classList.add("hidden");
       screenStart.classList.remove("hidden");
+      updateNameValidationUI(false);
+      updateStartButtonState();
     });
 
     function escapeHTML(str) {
