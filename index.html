@@ -12,7 +12,6 @@
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --primary-soft: #dbeafe;
-      --accent: #0ea5e9;
       --success: #16a34a;
       --success-soft: #dcfce7;
       --danger: #dc2626;
@@ -68,9 +67,6 @@
       font-size: 1.45rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
 
     .header-title p {
@@ -97,7 +93,6 @@
       display: block;
     }
 
-    /* Ecrã Inicial */
     .intro-banner {
       background: var(--surface-alt);
       border: 1px solid #e2e8f0;
@@ -110,7 +105,7 @@
     }
 
     .form-section {
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .form-label {
@@ -126,10 +121,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       margin-left: 6px;
-    }
-
-    .name-input-wrapper {
-      position: relative;
     }
 
     .text-input {
@@ -238,6 +229,22 @@
       line-height: 1.4;
     }
 
+    .form-alert {
+      display: none;
+      background: var(--danger-soft);
+      border: 1px solid #fca5a5;
+      color: #7f1d1d;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .form-alert.show {
+      display: block;
+    }
+
     .btn {
       display: inline-flex;
       align-items: center;
@@ -261,28 +268,20 @@
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
 
-    .btn-primary:hover:not(:disabled) {
+    .btn-primary:hover {
       background: var(--primary-hover);
       transform: translateY(-1px);
     }
 
-    .btn-primary:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-      box-shadow: none;
-      opacity: 0.75;
+    .btn-primary.ready-pulse {
+      background: #15803d;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
     }
 
-    .btn-secondary {
-      background: #e2e8f0;
-      color: var(--text);
+    .btn-primary.ready-pulse:hover {
+      background: #166534;
     }
 
-    .btn-secondary:hover {
-      background: #cbd5e1;
-    }
-
-    /* HUD do Jogo */
     .hud-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -459,7 +458,6 @@
       margin-bottom: 4px;
     }
 
-    /* Ecrã Final */
     .result-hero {
       text-align: center;
       padding: 22px;
@@ -604,60 +602,62 @@
     <!-- ECRÃ 1: ENTRADA -->
     <section id="startScreen" class="screen active">
       <div class="intro-banner">
-        <strong>Bem-vindo ao desafio SeguraNet!</strong> Vais responder a <strong>12 perguntas</strong> sobre segurança na navegação, proteção de dados, palavras-passe, ciberbullying, phishing e direitos de autor. Tens <strong>10 minutos</strong> para completar a missão e obter a tua pontuação final!
+        <strong>Bem-vindo ao desafio SeguraNet!</strong> Preenche o teu <strong>nome</strong> e escolhe o teu <strong>ano de escolaridade (7.º, 8.º ou 9.º Ano)</strong> para iniciar o jogo de <strong>12 perguntas</strong> com duração máxima de <strong>10 minutos</strong>.
       </div>
 
-      <div class="form-section">
-        <label class="form-label" for="playerNameInput">
-          1. Nome do Aluno <span class="required-tag">* Obrigatório</span>
-        </label>
-        <div class="name-input-wrapper">
+      <form id="startForm" novalidate>
+        <div class="form-section">
+          <label class="form-label" for="playerNameInput">
+            1. Nome do Aluno <span class="required-tag">* Obrigatório</span>
+          </label>
           <input
             type="text"
             id="playerNameInput"
+            name="playerName"
             class="text-input"
-            placeholder="Escreve o teu nome (mínimo 2 letras)..."
+            placeholder="Escreve o teu nome ou alcunha..."
             maxlength="30"
             autocomplete="off"
-            required
           />
-        </div>
-        <div id="nameValidationMsg" class="validation-msg error">
-          Preenche o teu nome para ativar o início do desafio.
-        </div>
-      </div>
-
-      <div class="form-section">
-        <label class="form-label">
-          2. Escolhe o teu Ano de Escolaridade <span class="required-tag">* Obrigatório</span>
-        </label>
-        <div class="grade-grid" id="gradeGrid">
-          <div class="grade-card" data-grade="7" tabindex="0" role="button" aria-pressed="false">
-            <div class="grade-title">7.º Ano</div>
-            <span class="grade-level">Nível Base</span>
-            <p>Situações essenciais do dia a dia digital e boas práticas de segurança.</p>
-          </div>
-
-          <div class="grade-card" data-grade="8" tabindex="0" role="button" aria-pressed="false">
-            <div class="grade-title">8.º Ano</div>
-            <span class="grade-level">Nível Intermédio</span>
-            <p>Cenários mais exigentes sobre privacidade, fraudes e direitos digitais.</p>
-          </div>
-
-          <div class="grade-card" data-grade="9" tabindex="0" role="button" aria-pressed="false">
-            <div class="grade-title">9.º Ano</div>
-            <span class="grade-level">Nível Avançado</span>
-            <p>Análise crítica de ataques sofisticados, RGPD, 2FA e licenciamento.</p>
+          <div id="nameValidationMsg" class="validation-msg error">
+            Escreve o teu nome para começares.
           </div>
         </div>
-        <div id="gradeValidationMsg" class="validation-msg error">
-          Seleciona o 7.º, 8.º ou 9.º Ano para continuar.
-        </div>
-      </div>
 
-      <button type="button" id="startGameBtn" class="btn btn-primary" disabled>
-        🚀 Iniciar Desafio
-      </button>
+        <div class="form-section">
+          <label class="form-label">
+            2. Escolhe o teu Ano de Escolaridade <span class="required-tag">* Obrigatório</span>
+          </label>
+          <div class="grade-grid" id="gradeGrid">
+            <div class="grade-card" data-grade="7" tabindex="0" role="button" aria-pressed="false">
+              <div class="grade-title">7.º Ano</div>
+              <span class="grade-level">Nível Base</span>
+              <p>Situações essenciais do dia a dia digital e boas práticas de segurança.</p>
+            </div>
+
+            <div class="grade-card" data-grade="8" tabindex="0" role="button" aria-pressed="false">
+              <div class="grade-title">8.º Ano</div>
+              <span class="grade-level">Nível Intermédio</span>
+              <p>Cenários mais exigentes sobre privacidade, fraudes e direitos digitais.</p>
+            </div>
+
+            <div class="grade-card" data-grade="9" tabindex="0" role="button" aria-pressed="false">
+              <div class="grade-title">9.º Ano</div>
+              <span class="grade-level">Nível Avançado</span>
+              <p>Análise crítica de ataques sofisticados, RGPD, 2FA e licenciamento.</p>
+            </div>
+          </div>
+          <div id="gradeValidationMsg" class="validation-msg error">
+            Seleciona o 7.º, 8.º ou 9.º Ano.
+          </div>
+        </div>
+
+        <div id="formAlert" class="form-alert" role="alert"></div>
+
+        <button type="submit" id="startGameBtn" class="btn btn-primary">
+          🚀 Iniciar Desafio
+        </button>
+      </form>
     </section>
 
     <!-- ECRÃ 2: JOGO -->
@@ -752,7 +752,6 @@
   </div>
 
   <script>
-    // Banco de perguntas diferenciado por ano (7.º, 8.º e 9.º Ano)
     const QUESTION_BANK = {
       7: [
         {
@@ -1194,7 +1193,6 @@
       ]
     };
 
-    // Estado do Jogo
     let selectedGrade = null;
     let playerName = "";
     let currentQuestions = [];
@@ -1202,151 +1200,138 @@
     let score = 0;
     let correctCount = 0;
     let streak = 0;
-    let timeRemaining = 600; // 10 minutos em segundos
+    let timeRemaining = 600;
     let timerInterval = null;
     let questionStartTime = 0;
     let competencyStats = {};
 
-    // Elementos DOM
-    const startScreen = document.getElementById("startScreen");
-    const quizScreen = document.getElementById("quizScreen");
-    const resultScreen = document.getElementById("resultScreen");
-
-    const playerNameInput = document.getElementById("playerNameInput");
-    const nameValidationMsg = document.getElementById("nameValidationMsg");
-    const gradeValidationMsg = document.getElementById("gradeValidationMsg");
-    const gradeCards = document.querySelectorAll(".grade-card");
-    const startGameBtn = document.getElementById("startGameBtn");
-    const headerBadge = document.getElementById("headerBadge");
-
-    const hudPlayer = document.getElementById("hudPlayer");
-    const hudProgress = document.getElementById("hudProgress");
-    const hudScore = document.getElementById("hudScore");
-    const hudTimer = document.getElementById("hudTimer");
-    const timerBox = document.getElementById("timerBox");
-    const progressBar = document.getElementById("progressBar");
-
-    const questionCompetency = document.getElementById("questionCompetency");
-    const questionText = document.getElementById("questionText");
-    const optionsContainer = document.getElementById("optionsContainer");
-    const feedbackBox = document.getElementById("feedbackBox");
-    const feedbackTitle = document.getElementById("feedbackTitle");
-    const feedbackExplanation = document.getElementById("feedbackExplanation");
-    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
-    const playAgainBtn = document.getElementById("playAgainBtn");
-
-    // Validação em tempo real do Nome + Ano de Escolaridade
-    function validateStartForm() {
-      const cleanName = playerNameInput.value.trim();
-      const isNameValid = cleanName.length >= 2;
-      const isGradeValid = selectedGrade !== null && [7, 8, 9].includes(Number(selectedGrade));
-
-      // Feedback visual do nome
-      if (cleanName.length === 0) {
-        playerNameInput.classList.remove("valid", "invalid");
-        nameValidationMsg.textContent = "Preenche o teu nome para ativar o início do desafio.";
-        nameValidationMsg.className = "validation-msg error";
-      } else if (!isNameValid) {
-        playerNameInput.classList.remove("valid");
-        playerNameInput.classList.add("invalid");
-        nameValidationMsg.textContent = "O nome deve ter pelo menos 2 caracteres.";
-        nameValidationMsg.className = "validation-msg error";
-      } else {
-        playerNameInput.classList.remove("invalid");
-        playerNameInput.classList.add("valid");
-        nameValidationMsg.textContent = `✓ Nome válido: ${cleanName}`;
-        nameValidationMsg.className = "validation-msg ok";
-      }
-
-      // Feedback visual do ano
-      if (isGradeValid) {
-        gradeValidationMsg.textContent = `✓ Ano selecionado: ${selectedGrade}.º Ano`;
-        gradeValidationMsg.className = "validation-msg ok";
-      } else {
-        gradeValidationMsg.textContent = "Seleciona o 7.º, 8.º ou 9.º Ano para continuar.";
-        gradeValidationMsg.className = "validation-msg error";
-      }
-
-      // Só ativa o botão quando AMBOS estiverem válidos
-      startGameBtn.disabled = !(isNameValid && isGradeValid);
-      return isNameValid && isGradeValid;
+    function getEl(id) {
+      return document.getElementById(id);
     }
 
-    // Eventos do input do nome
-    ["input", "change", "keyup", "paste"].forEach((evt) => {
-      playerNameInput.addEventListener(evt, validateStartForm);
-    });
+    function updateFormStatus() {
+      const nameInput = getEl("playerNameInput");
+      const nameMsg = getEl("nameValidationMsg");
+      const gradeMsg = getEl("gradeValidationMsg");
+      const startBtn = getEl("startGameBtn");
+      const alertBox = getEl("formAlert");
 
-    playerNameInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        if (validateStartForm()) {
-          startGame();
+      const cleanName = nameInput ? nameInput.value.trim() : "";
+      const hasName = cleanName.length >= 1;
+      const hasGrade = selectedGrade === 7 || selectedGrade === 8 || selectedGrade === 9;
+
+      if (nameInput && nameMsg) {
+        if (!hasName) {
+          nameInput.classList.remove("valid");
+          nameInput.classList.add("invalid");
+          nameMsg.textContent = "O nome é obrigatório para iniciar o jogo.";
+          nameMsg.className = "validation-msg error";
+        } else {
+          nameInput.classList.remove("invalid");
+          nameInput.classList.add("valid");
+          nameMsg.textContent = `Nome registado: ${cleanName}`;
+          nameMsg.className = "validation-msg ok";
         }
       }
-    });
 
-    // Eventos de seleção do ano de escolaridade
-    gradeCards.forEach((card) => {
-      const selectCard = () => {
-        gradeCards.forEach((c) => {
-          c.classList.remove("selected");
-          c.setAttribute("aria-pressed", "false");
-        });
-        card.classList.add("selected");
-        card.setAttribute("aria-pressed", "true");
-        selectedGrade = Number(card.dataset.grade);
-        validateStartForm();
-      };
-
-      card.addEventListener("click", selectCard);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          selectCard();
+      if (gradeMsg) {
+        if (!hasGrade) {
+          gradeMsg.textContent = "Escolhe uma opção: 7.º Ano, 8.º Ano ou 9.º Ano.";
+          gradeMsg.className = "validation-msg error";
+        } else {
+          gradeMsg.textContent = `Ano de escolaridade selecionado: ${selectedGrade}.º Ano`;
+          gradeMsg.className = "validation-msg ok";
         }
+      }
+
+      if (startBtn) {
+        if (hasName && hasGrade) {
+          startBtn.classList.add("ready-pulse");
+          if (alertBox) {
+            alertBox.classList.remove("show");
+            alertBox.textContent = "";
+          }
+        } else {
+          startBtn.classList.remove("ready-pulse");
+        }
+      }
+
+      return { hasName, hasGrade, cleanName };
+    }
+
+    function selectGradeValue(gradeNum) {
+      selectedGrade = Number(gradeNum);
+      document.querySelectorAll(".grade-card").forEach((card) => {
+        const isMatch = Number(card.getAttribute("data-grade")) === selectedGrade;
+        card.classList.toggle("selected", isMatch);
+        card.setAttribute("aria-pressed", isMatch ? "true" : "false");
       });
-    });
+      updateFormStatus();
+    }
 
-    // Clique no botão Iniciar Desafio
-    startGameBtn.addEventListener("click", () => {
-      if (!validateStartForm()) {
-        if (playerNameInput.value.trim().length < 2) {
-          playerNameInput.focus();
-        }
-        return;
-      }
-      startGame();
-    });
+    function switchScreen(screenId) {
+      ["startScreen", "quizScreen", "resultScreen"].forEach((id) => {
+        const el = getEl(id);
+        if (el) el.classList.toggle("active", id === screenId);
+      });
+    }
 
     function shuffleArray(arr) {
-      const copy = [...arr];
+      const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
       }
       return copy;
     }
 
     function formatTime(seconds) {
-      const m = Math.floor(seconds / 60);
-      const s = seconds % 60;
+      const safeSec = Math.max(0, Number(seconds) || 0);
+      const m = Math.floor(safeSec / 60);
+      const s = safeSec % 60;
       return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function switchScreen(targetScreen) {
-      [startScreen, quizScreen, resultScreen].forEach((scr) => scr.classList.remove("active"));
-      targetScreen.classList.add("active");
-    }
-
     function startGame() {
-      playerName = playerNameInput.value.trim();
+      const status = updateFormStatus();
+      const alertBox = getEl("formAlert");
+      const nameInput = getEl("playerNameInput");
+
+      if (!status.hasName && !status.hasGrade) {
+        if (alertBox) {
+          alertBox.textContent = "Atenção: escreve o teu nome e seleciona o teu ano de escolaridade (7.º, 8.º ou 9.º Ano) antes de iniciar.";
+          alertBox.classList.add("show");
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!status.hasName) {
+        if (alertBox) {
+          alertBox.textContent = "Atenção: tens de escrever o teu nome para começar o jogo.";
+          alertBox.classList.add("show");
+        }
+        if (nameInput) nameInput.focus();
+        return;
+      }
+
+      if (!status.hasGrade) {
+        if (alertBox) {
+          alertBox.textContent = "Atenção: tens de escolher o teu ano de escolaridade (7.º, 8.º ou 9.º Ano).";
+          alertBox.classList.add("show");
+        }
+        return;
+      }
+
+      playerName = status.cleanName;
       currentQuestions = shuffleArray(QUESTION_BANK[selectedGrade]);
       currentIndex = 0;
       score = 0;
       correctCount = 0;
       streak = 0;
-      timeRemaining = 600; // 10 minutos
+      timeRemaining = 600;
       competencyStats = {};
 
       currentQuestions.forEach((q) => {
@@ -1356,13 +1341,13 @@
         competencyStats[q.competency].total += 1;
       });
 
-      hudPlayer.textContent = `${playerName} (${selectedGrade}.º)`;
-      headerBadge.textContent = `${selectedGrade}.º Ano • 10:00 min`;
-      hudScore.textContent = "0 pts";
-      hudTimer.textContent = formatTime(timeRemaining);
-      timerBox.classList.remove("timer-warn");
+      getEl("hudPlayer").textContent = `${playerName} (${selectedGrade}.º)`;
+      getEl("headerBadge").textContent = `${selectedGrade}.º Ano • 10:00 min`;
+      getEl("hudScore").textContent = "0 pts";
+      getEl("hudTimer").textContent = formatTime(timeRemaining);
+      getEl("timerBox").classList.remove("timer-warn");
 
-      switchScreen(quizScreen);
+      switchScreen("quizScreen");
       startTimer();
       renderQuestion();
     }
@@ -1371,10 +1356,10 @@
       clearInterval(timerInterval);
       timerInterval = setInterval(() => {
         timeRemaining -= 1;
-        hudTimer.textContent = formatTime(Math.max(0, timeRemaining));
+        getEl("hudTimer").textContent = formatTime(timeRemaining);
 
         if (timeRemaining <= 60) {
-          timerBox.classList.add("timer-warn");
+          getEl("timerBox").classList.add("timer-warn");
         }
 
         if (timeRemaining <= 0) {
@@ -1388,14 +1373,18 @@
       const q = currentQuestions[currentIndex];
       questionStartTime = Date.now();
 
-      hudProgress.textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
-      progressBar.style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
+      getEl("hudProgress").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
+      getEl("progressBar").style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
+      getEl("questionCompetency").textContent = `📌 ${q.competency}`;
+      getEl("questionText").textContent = q.question;
 
-      questionCompetency.textContent = `📌 ${q.competency}`;
-      questionText.textContent = q.question;
-
+      const feedbackBox = getEl("feedbackBox");
       feedbackBox.className = "feedback-box";
-      nextQuestionBtn.style.display = "none";
+
+      const nextBtn = getEl("nextQuestionBtn");
+      nextBtn.style.display = "none";
+
+      const optionsContainer = getEl("optionsContainer");
       optionsContainer.innerHTML = "";
 
       const letters = ["A", "B", "C", "D"];
@@ -1411,11 +1400,16 @@
 
     function handleAnswer(selectedIndex, clickedBtn) {
       const q = currentQuestions[currentIndex];
-      const allBtns = optionsContainer.querySelectorAll(".option-btn");
-      allBtns.forEach((b) => (b.disabled = true));
+      const allBtns = getEl("optionsContainer").querySelectorAll(".option-btn");
+      allBtns.forEach((b) => {
+        b.disabled = true;
+      });
 
       const isCorrect = selectedIndex === q.correct;
       const elapsedSeconds = (Date.now() - questionStartTime) / 1000;
+      const feedbackBox = getEl("feedbackBox");
+      const feedbackTitle = getEl("feedbackTitle");
+      const feedbackExplanation = getEl("feedbackExplanation");
 
       if (isCorrect) {
         clickedBtn.classList.add("correct");
@@ -1439,46 +1433,37 @@
         feedbackTitle.textContent = "❌ Resposta Incorreta";
       }
 
-      hudScore.textContent = `${score} pts`;
+      getEl("hudScore").textContent = `${score} pts`;
       feedbackExplanation.textContent = q.explanation;
 
-      nextQuestionBtn.textContent =
+      const nextBtn = getEl("nextQuestionBtn");
+      nextBtn.textContent =
         currentIndex < currentQuestions.length - 1
           ? "Próxima Pergunta ➡️"
           : "🏁 Ver Pontuação Final";
-      nextQuestionBtn.style.display = "inline-flex";
+      nextBtn.style.display = "inline-flex";
     }
-
-    nextQuestionBtn.addEventListener("click", () => {
-      currentIndex += 1;
-      if (currentIndex < currentQuestions.length) {
-        renderQuestion();
-      } else {
-        finishGame(false);
-      }
-    });
 
     function finishGame(timeExpired) {
       clearInterval(timerInterval);
-      progressBar.style.width = "100%";
+      getEl("progressBar").style.width = "100%";
 
       const totalQ = currentQuestions.length;
       const accuracy = Math.round((correctCount / totalQ) * 100);
 
-      document.getElementById("resultGreeting").textContent = timeExpired
+      getEl("resultGreeting").textContent = timeExpired
         ? `⏰ Tempo Esgotado, ${playerName}!`
         : `🎉 Parabéns, ${playerName}!`;
 
-      document.getElementById("resultSubtitle").textContent =
+      getEl("resultSubtitle").textContent =
         `Nível concluído: ${selectedGrade}.º Ano • Segurança Digital SeguraNet`;
 
-      document.getElementById("finalScoreDisplay").textContent = `${score} pontos`;
-      document.getElementById("statCorrect").textContent = `${correctCount} / ${totalQ}`;
-      document.getElementById("statAccuracy").textContent = `${accuracy}%`;
-      document.getElementById("statTimeLeft").textContent = formatTime(Math.max(0, timeRemaining));
+      getEl("finalScoreDisplay").textContent = `${score} pontos`;
+      getEl("statCorrect").textContent = `${correctCount} / ${totalQ}`;
+      getEl("statAccuracy").textContent = `${accuracy}%`;
+      getEl("statTimeLeft").textContent = formatTime(timeRemaining);
 
-      // Desempenho por competência
-      const breakdownEl = document.getElementById("competencyBreakdown");
+      const breakdownEl = getEl("competencyBreakdown");
       breakdownEl.innerHTML = "";
       Object.entries(competencyStats).forEach(([comp, data]) => {
         const ratio = data.correct / data.total;
@@ -1492,7 +1477,6 @@
         breakdownEl.appendChild(item);
       });
 
-      // Guardar e mostrar classificação local
       saveAndRenderLeaderboard({
         name: playerName,
         grade: `${selectedGrade}.º Ano`,
@@ -1500,11 +1484,11 @@
         score: score
       });
 
-      switchScreen(resultScreen);
+      switchScreen("resultScreen");
     }
 
     function saveAndRenderLeaderboard(entry) {
-      const storageKey = "seguranet_3ciclo_leaderboard_v1";
+      const storageKey = "seguranet_3ciclo_leaderboard_v2";
       let board = [];
       try {
         board = JSON.parse(localStorage.getItem(storageKey)) || [];
@@ -1520,7 +1504,7 @@
         localStorage.setItem(storageKey, JSON.stringify(board));
       } catch (e) {}
 
-      const tbody = document.getElementById("leaderboardBody");
+      const tbody = getEl("leaderboardBody");
       tbody.innerHTML = "";
       board.forEach((row, index) => {
         const tr = document.createElement("tr");
@@ -1535,14 +1519,62 @@
       });
     }
 
-    playAgainBtn.addEventListener("click", () => {
-      headerBadge.textContent = "Duração: 10:00 min";
-      validateStartForm();
-      switchScreen(startScreen);
+    // Delegação global para máxima compatibilidade
+    document.addEventListener("click", (event) => {
+      const card = event.target.closest(".grade-card");
+      if (card) {
+        selectGradeValue(card.getAttribute("data-grade"));
+        return;
+      }
+
+      if (event.target.closest("#startGameBtn")) {
+        event.preventDefault();
+        startGame();
+        return;
+      }
+
+      if (event.target.closest("#nextQuestionBtn")) {
+        event.preventDefault();
+        currentIndex += 1;
+        if (currentIndex < currentQuestions.length) {
+          renderQuestion();
+        } else {
+          finishGame(false);
+        }
+        return;
+      }
+
+      if (event.target.closest("#playAgainBtn")) {
+        event.preventDefault();
+        getEl("headerBadge").textContent = "Duração: 10:00 min";
+        updateFormStatus();
+        switchScreen("startScreen");
+      }
     });
 
-    // Inicializa validação no carregamento da página
-    validateStartForm();
+    document.addEventListener("keydown", (event) => {
+      const card = event.target.closest ? event.target.closest(".grade-card") : null;
+      if (card && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        selectGradeValue(card.getAttribute("data-grade"));
+      }
+    });
+
+    const startForm = getEl("startForm");
+    if (startForm) {
+      startForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        startGame();
+      });
+    }
+
+    const nameInputEl = getEl("playerNameInput");
+    if (nameInputEl) {
+      nameInputEl.addEventListener("input", updateFormStatus);
+      nameInputEl.addEventListener("change", updateFormStatus);
+    }
+
+    updateFormStatus();
   </script>
 </body>
 </html>
