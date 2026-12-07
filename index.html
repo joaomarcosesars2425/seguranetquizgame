@@ -5,85 +5,106 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SeguraNet Quiz Game — 3.º Ciclo (7.º, 8.º e 9.º Ano)</title>
   <style>
+    /* ========================================================================
+       VARIÁVEIS DE ESTILO E PALETA MODERNA DE ALTO CONTRASTE
+       ======================================================================== */
     :root {
-      --bg: #f1f5f9;
+      --bg-gradient: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 52%, #e0e7ff 100%);
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
+      --surface-soft: #f8fafc;
+      --surface-tint: #eff6ff;
+      --ink-main: #0f172a;
+      --ink-muted: #475569;
+      --border-color: #cbd5e1;
       --primary: #1d4ed8;
       --primary-hover: #1e40af;
       --primary-soft: #dbeafe;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --border: #cbd5e1;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
-      --radius: 16px;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --radius-xl: 20px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-main: 0 14px 34px rgba(15, 23, 42, 0.1);
+      --shadow-subtle: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 55%, #eef2ff 100%);
-      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--ink-main);
       min-height: 100vh;
+      padding: 20px 14px 44px;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 14px 40px;
+      justify-content: center;
+      align-items: flex-start;
+      line-height: 1.5;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
       border: 1px solid #e2e8f0;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-main);
       overflow: hidden;
     }
 
-    .header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    /* ========================================================================
+       CABEÇALHO PRINCIPAL
+       ======================================================================== */
+    .top-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
       padding: 22px 28px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .header-title h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
+    .brand-block h1 {
+      font-size: clamp(1.3rem, 3.2vw, 1.65rem);
+      font-weight: 900;
       letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .header-title p {
+    .brand-block p {
       font-size: 0.9rem;
-      color: #bfdbfe;
-      margin-top: 4px;
+      color: #dbeafe;
+      margin-top: 3px;
     }
 
-    .badge-header {
+    .header-tag {
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 6px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 999px;
+      padding: 6px 14px;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
+    /* ========================================================================
+       ECRÃS
+       ======================================================================== */
     .screen {
       display: none;
       padding: 28px;
@@ -93,476 +114,578 @@
       display: block;
     }
 
-    .intro-banner {
-      background: var(--surface-alt);
+    @media (max-width: 640px) {
+      .screen {
+        padding: 20px 16px;
+      }
+    }
+
+    .intro-box {
+      background: var(--surface-soft);
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
       margin-bottom: 24px;
-      line-height: 1.55;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       font-size: 0.95rem;
     }
 
-    .form-section {
-      margin-bottom: 22px;
+    .intro-box strong {
+      color: var(--ink-main);
     }
 
-    .form-label {
+    .field-group {
+      margin-bottom: 24px;
+    }
+
+    .field-label {
       display: block;
-      font-weight: 700;
       font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-main);
       margin-bottom: 8px;
-      color: var(--text);
     }
 
-    .required-tag {
+    .req-badge {
       color: var(--danger);
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 800;
       margin-left: 6px;
     }
 
-    .text-input {
+    .name-input {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       font-size: 1rem;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      outline: none;
-      transition: all 0.2s ease;
+      font-weight: 600;
+      color: var(--ink-main);
       background: #ffffff;
-      color: var(--text);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
     }
 
-    .text-input:focus {
+    .name-input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
     }
 
-    .text-input.valid {
+    .name-input.is-valid {
       border-color: var(--success);
       background: #f0fdf4;
     }
 
-    .text-input.invalid {
+    .name-input.is-invalid {
       border-color: var(--danger);
       background: #fef2f2;
     }
 
-    .validation-msg {
-      font-size: 0.85rem;
+    .validation-note {
       margin-top: 6px;
-      font-weight: 600;
+      font-size: 0.85rem;
+      font-weight: 700;
       min-height: 20px;
     }
 
-    .validation-msg.error {
+    .validation-note.error {
       color: var(--danger);
     }
 
-    .validation-msg.ok {
+    .validation-note.ok {
       color: var(--success);
     }
 
-    .grade-grid {
+    /* Cartões de escolha do Ano de Escolaridade */
+    .grade-selector {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
 
-    @media (max-width: 640px) {
-      .grade-grid {
+    @media (max-width: 680px) {
+      .grade-selector {
         grid-template-columns: 1fr;
       }
     }
 
-    .grade-card {
-      border: 2px solid var(--border);
-      border-radius: 14px;
+    .grade-option {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-lg);
       padding: 18px 16px;
       text-align: center;
       cursor: pointer;
-      background: #ffffff;
-      transition: all 0.2s ease;
-      user-select: none;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
 
-    .grade-card:hover {
-      border-color: #93c5fd;
+    .grade-option:hover {
+      border-color: #60a5fa;
       transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.08);
+      background: var(--surface-soft);
     }
 
-    .grade-card.selected {
+    .grade-option.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
     }
 
-    .grade-card .grade-title {
+    .grade-title {
       font-size: 1.25rem;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--primary);
-      margin-bottom: 4px;
     }
 
-    .grade-card .grade-level {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .grade-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
       background: #e2e8f0;
       color: #334155;
-      margin-bottom: 8px;
     }
 
-    .grade-card.selected .grade-level {
+    .grade-option.selected .grade-pill {
       background: var(--primary);
       color: #ffffff;
     }
 
-    .grade-card p {
+    .grade-copy {
       font-size: 0.84rem;
-      color: var(--text-muted);
+      color: var(--ink-muted);
       line-height: 1.4;
+      margin-top: 2px;
     }
 
-    .form-alert {
+    .alert-box {
       display: none;
-      background: var(--danger-soft);
-      border: 1px solid #fca5a5;
-      color: #7f1d1d;
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
+      color: var(--danger);
+      border-radius: var(--radius-md);
       padding: 12px 16px;
-      border-radius: 10px;
       font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-weight: 800;
+      margin-bottom: 18px;
     }
 
-    .form-alert.show {
+    .alert-box.visible {
       display: block;
     }
 
+    /* ========================================================================
+       BOTÕES GERAIS
+       ======================================================================== */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 14px 24px;
-      border-radius: 12px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
       border: none;
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
     }
 
     .btn-primary {
       width: 100%;
       background: var(--primary);
       color: #ffffff;
-      font-size: 1.08rem;
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--primary-hover);
       transform: translateY(-1px);
     }
 
-    .btn-primary.ready-pulse {
-      background: #15803d;
-      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.28);
+    .btn-primary:disabled {
+      background: #94a3b8;
+      color: #f8fafc;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.78;
     }
 
-    .btn-primary.ready-pulse:hover {
-      background: #166534;
+    .btn-confirm {
+      width: 100%;
+      background: #0f766e;
+      color: #ffffff;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
     }
 
-    .hud-bar {
+    .btn-confirm:hover:not(:disabled) {
+      background: #115e59;
+      transform: translateY(-1px);
+    }
+
+    .btn-confirm:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--ink-main);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* ========================================================================
+       HUD DO JOGO E BARRA DE PROGRESSO
+       ======================================================================== */
+    .hud-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    @media (max-width: 600px) {
-      .hud-bar {
+    @media (max-width: 640px) {
+      .hud-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    .hud-box {
-      background: var(--surface-alt);
+    .hud-card {
+      background: var(--surface-soft);
       border: 1px solid #e2e8f0;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       padding: 10px 14px;
       text-align: center;
     }
 
-    .hud-box span {
+    .hud-card span {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: var(--text-muted);
-      font-weight: 700;
+      color: var(--ink-muted);
     }
 
-    .hud-box strong {
-      font-size: 1.15rem;
-      color: var(--text);
-      font-weight: 800;
+    .hud-card strong {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
     }
 
-    .hud-box.timer-warn strong {
+    .hud-card.urgent strong {
       color: var(--danger);
     }
 
-    .progress-track {
+    .progress-wrap {
       width: 100%;
       height: 10px;
       background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .progress-fill {
+    .progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #2563eb, #0ea5e9);
       width: 0%;
+      background: linear-gradient(90deg, #1d4ed8, #0ea5e9);
       transition: width 0.35s ease;
     }
 
-    .competency-pill {
+    .competency-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
+      font-weight: 800;
       padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
-    .question-text {
-      font-size: 1.2rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin-bottom: 20px;
-      color: var(--text);
+    .question-heading {
+      font-size: clamp(1.12rem, 2.4vw, 1.35rem);
+      font-weight: 800;
+      color: var(--ink-main);
+      margin-bottom: 18px;
+      line-height: 1.42;
     }
 
-    .options-list {
+    /* ========================================================================
+       OPÇÕES DE RESPOSTA (SELEÇÃO REVERSÍVEL ANTES DE CONFIRMAR)
+       ======================================================================== */
+    .options-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 11px;
+      margin-bottom: 18px;
     }
 
-    .option-btn {
+    .option-item {
       width: 100%;
-      text-align: left;
-      padding: 15px 18px;
-      border-radius: 12px;
-      border: 2px solid var(--border);
       background: #ffffff;
-      color: var(--text);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
       font-size: 0.98rem;
       font-weight: 600;
+      color: var(--ink-main);
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: all 0.18s ease;
+      transition: all 0.15s ease;
     }
 
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f8fafc;
+    .option-item:hover:not(:disabled) {
+      border-color: #60a5fa;
+      background: var(--surface-soft);
     }
 
     .option-letter {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: var(--radius-sm);
       background: #e2e8f0;
-      color: var(--text);
+      color: var(--ink-main);
+      font-weight: 900;
+      font-size: 0.92rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      flex-shrink: 0;
+      transition: all 0.15s ease;
     }
 
-    .option-btn.correct {
+    /* Estado selecionado (editável antes de confirmar) */
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Estados após confirmação definitiva */
+    .option-item.correct {
       border-color: var(--success);
-      background: var(--success-soft);
+      background: var(--success-bg);
       color: #14532d;
     }
 
-    .option-btn.correct .option-letter {
+    .option-item.correct .option-letter {
       background: var(--success);
       color: #ffffff;
     }
 
-    .option-btn.wrong {
+    .option-item.wrong {
       border-color: var(--danger);
-      background: var(--danger-soft);
+      background: var(--danger-bg);
       color: #7f1d1d;
     }
 
-    .option-btn.wrong .option-letter {
+    .option-item.wrong .option-letter {
       background: var(--danger);
       color: #ffffff;
     }
 
-    .option-btn:disabled {
+    .option-item:disabled {
       cursor: default;
     }
 
-    .feedback-box {
-      display: none;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
-      line-height: 1.5;
-      font-size: 0.94rem;
+    .selection-hint {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      min-height: 20px;
     }
 
-    .feedback-box.show {
+    /* ========================================================================
+       FEEDBACK PEDAGÓGICO APÓS CONFIRMAÇÃO
+       ======================================================================== */
+    .feedback-card {
+      display: none;
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+
+    .feedback-card.visible {
       display: block;
     }
 
-    .feedback-box.success {
-      background: var(--success-soft);
-      border: 1px solid #86efac;
+    .feedback-card.is-correct {
+      background: var(--success-bg);
+      border: 1.5px solid var(--success-border);
       color: #14532d;
     }
 
-    .feedback-box.error {
-      background: var(--danger-soft);
-      border: 1px solid #fca5a5;
+    .feedback-card.is-wrong {
+      background: var(--danger-bg);
+      border: 1.5px solid var(--danger-border);
       color: #7f1d1d;
     }
 
-    .feedback-box strong {
+    .feedback-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin-bottom: 6px;
       display: block;
-      font-size: 1rem;
+    }
+
+    /* ========================================================================
+       ECRÃ FINAL E CLASSIFICAÇÃO LOCAL
+       ======================================================================== */
+    .summary-hero {
+      text-align: center;
+      background: var(--surface-soft);
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      margin-bottom: 24px;
+    }
+
+    .summary-hero h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
       margin-bottom: 4px;
     }
 
-    .result-hero {
-      text-align: center;
-      padding: 22px;
-      background: var(--surface-alt);
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 24px;
-    }
-
-    .result-hero h2 {
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
-
-    .final-score-big {
-      font-size: 2.6rem;
+    .summary-score {
+      font-size: clamp(2.2rem, 5vw, 3rem);
       font-weight: 900;
       color: var(--primary);
       margin: 10px 0;
+      font-variant-numeric: tabular-nums;
     }
 
-    .stats-row {
+    .summary-metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
       margin-top: 16px;
     }
 
-    .stat-card {
+    @media (max-width: 680px) {
+      .summary-metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .metric-box {
       background: #ffffff;
-      padding: 12px;
-      border-radius: 10px;
       border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
     }
 
-    .stat-card span {
+    .metric-box span {
       display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
     }
 
-    .stat-card strong {
+    .metric-box strong {
       font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink-main);
+      font-variant-numeric: tabular-nums;
     }
 
-    .breakdown-section {
-      margin-bottom: 24px;
-    }
-
-    .breakdown-section h3,
-    .leaderboard-section h3 {
+    .section-title {
       font-size: 1.08rem;
+      font-weight: 800;
       margin-bottom: 12px;
+      color: var(--ink-main);
     }
 
-    .comp-grid {
+    .comp-breakdown {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
+      margin-bottom: 24px;
     }
 
-    @media (max-width: 600px) {
-      .comp-grid {
+    @media (max-width: 640px) {
+      .comp-breakdown {
         grid-template-columns: 1fr;
       }
     }
 
-    .comp-item {
-      background: var(--surface-alt);
+    .comp-row {
+      background: var(--surface-soft);
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       padding: 12px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
     }
 
-    .comp-badge {
-      font-weight: 800;
+    .pill-score {
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
-    .comp-badge.good {
-      background: var(--success-soft);
+    .pill-score.high {
+      background: var(--success-bg);
       color: #14532d;
     }
 
-    .comp-badge.mid {
-      background: var(--warning-soft);
+    .pill-score.mid {
+      background: var(--warning-bg);
       color: #78350f;
     }
 
-    .comp-badge.low {
-      background: var(--danger-soft);
+    .pill-score.low {
+      background: var(--danger-bg);
       color: #7f1d1d;
+    }
+
+    .leaderboard-wrap {
+      overflow-x: auto;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      margin-bottom: 22px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       font-size: 0.9rem;
-      margin-top: 8px;
     }
 
     th, td {
@@ -572,163 +695,190 @@
     }
 
     th {
-      background: var(--surface-alt);
-      font-weight: 700;
-      color: var(--text-muted);
+      background: var(--surface-soft);
+      font-weight: 800;
+      color: var(--ink-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
     }
 
-    .actions-footer {
-      display: flex;
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.current-player-row {
+      background: var(--primary-soft);
+      font-weight: 800;
+    }
+
+    .end-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-top: 22px;
-      flex-wrap: wrap;
     }
 
-    .actions-footer .btn {
-      flex: 1;
+    @media (max-width: 600px) {
+      .end-actions {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-container">
-    <header class="header">
-      <div class="header-title">
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
         <h1>🛡️ SeguraNet Quiz Game</h1>
-        <p>Cidadania Digital e Segurança Online — 3.º Ciclo do Ensino Básico</p>
+        <p>Cidadania Digital — 3.º Ciclo do Ensino Básico (7.º, 8.º e 9.º Ano)</p>
       </div>
-      <div class="badge-header" id="headerBadge">Duração: 10:00 min</div>
+      <div class="header-tag" id="headerBadge">Tempo total: 10:00</div>
     </header>
 
-    <!-- ECRÃ 1: ENTRADA -->
+    <!-- ======================================================================
+         ECRÃ 1: INÍCIO (NOME OBRIGATÓRIO + ANO DE ESCOLARIDADE OBRIGATÓRIO)
+         ====================================================================== -->
     <section id="startScreen" class="screen active">
-      <div class="intro-banner">
-        <strong>Bem-vindo ao desafio SeguraNet!</strong> Preenche o teu <strong>nome</strong> e escolhe o teu <strong>ano de escolaridade (7.º, 8.º ou 9.º Ano)</strong> para iniciar o jogo de <strong>12 perguntas</strong> com duração máxima de <strong>10 minutos</strong>.
+      <div class="intro-box">
+        <strong>Como funciona a missão:</strong> Escreve o teu <strong>nome</strong> e escolhe o teu <strong>ano de escolaridade (7.º, 8.º ou 9.º Ano)</strong>. Vais responder a <strong>12 perguntas</strong> adaptadas ao teu ano em <strong>10:00 minutos</strong>. Em cada pergunta podes escolher e alterar a tua opção livremente antes de carregares em <strong>Confirmar Resposta</strong>.
       </div>
 
       <form id="startForm" novalidate>
-        <div class="form-section">
-          <label class="form-label" for="playerNameInput">
-            1. Nome do Aluno <span class="required-tag">* Obrigatório</span>
+        <div class="field-group">
+          <label class="field-label" for="playerNameInput">
+            1. Nome do Aluno <span class="req-badge">* Obrigatório</span>
           </label>
           <input
             type="text"
             id="playerNameInput"
-            name="playerName"
-            class="text-input"
-            placeholder="Escreve o teu nome ou alcunha..."
-            maxlength="30"
+            class="name-input"
+            placeholder="Escreve o teu nome ou alcunha (mínimo 2 letras)..."
+            maxlength="32"
             autocomplete="off"
           />
-          <div id="nameValidationMsg" class="validation-msg error">
-            Escreve o teu nome para começares.
+          <div id="nameNote" class="validation-note error">
+            Preenche o teu nome para desbloquear o início do jogo.
           </div>
         </div>
 
-        <div class="form-section">
-          <label class="form-label">
-            2. Escolhe o teu Ano de Escolaridade <span class="required-tag">* Obrigatório</span>
-          </label>
-          <div class="grade-grid" id="gradeGrid">
-            <div class="grade-card" data-grade="7" tabindex="0" role="button" aria-pressed="false">
-              <div class="grade-title">7.º Ano</div>
-              <span class="grade-level">Nível Base</span>
-              <p>Situações essenciais do dia a dia digital e boas práticas de segurança.</p>
-            </div>
+        <div class="field-group">
+          <span class="field-label">
+            2. Ano de Escolaridade <span class="req-badge">* Obrigatório</span>
+          </span>
+          <div class="grade-selector" id="gradeSelector">
+            <button type="button" class="grade-option" data-grade="7" aria-pressed="false">
+              <span class="grade-title">7.º Ano</span>
+              <span class="grade-pill">Nível Base</span>
+              <span class="grade-copy">Conceitos essenciais de segurança, dados pessoais, senhas, ciberbullying, phishing e direitos de autor.</span>
+            </button>
 
-            <div class="grade-card" data-grade="8" tabindex="0" role="button" aria-pressed="false">
-              <div class="grade-title">8.º Ano</div>
-              <span class="grade-level">Nível Intermédio</span>
-              <p>Cenários mais exigentes sobre privacidade, fraudes e direitos digitais.</p>
-            </div>
+            <button type="button" class="grade-option" data-grade="8" aria-pressed="false">
+              <span class="grade-title">8.º Ano</span>
+              <span class="grade-pill">Nível Intermédio</span>
+              <span class="grade-copy">Situações mais exigentes com análise de permissões, 2FA, domínios suspeitos e licenças digitais.</span>
+            </button>
 
-            <div class="grade-card" data-grade="9" tabindex="0" role="button" aria-pressed="false">
-              <div class="grade-title">9.º Ano</div>
-              <span class="grade-level">Nível Avançado</span>
-              <p>Análise crítica de ataques sofisticados, RGPD, 2FA e licenciamento.</p>
-            </div>
+            <button type="button" class="grade-option" data-grade="9" aria-pressed="false">
+              <span class="grade-title">9.º Ano</span>
+              <span class="grade-pill">Nível Avançado</span>
+              <span class="grade-copy">Cenários avançados de cibersegurança, RGPD, metadados, engenharia social, provas digitais e autoria.</span>
+            </button>
           </div>
-          <div id="gradeValidationMsg" class="validation-msg error">
-            Seleciona o 7.º, 8.º ou 9.º Ano.
+          <div id="gradeNote" class="validation-note error">
+            Seleciona o 7.º, 8.º ou 9.º Ano para continuar.
           </div>
         </div>
 
-        <div id="formAlert" class="form-alert" role="alert"></div>
+        <div id="startAlert" class="alert-box" role="alert"></div>
 
-        <button type="submit" id="startGameBtn" class="btn btn-primary">
-          🚀 Iniciar Desafio
+        <button type="submit" id="startBtn" class="btn btn-primary" disabled>
+          🚀 Iniciar Desafio (10:00)
         </button>
       </form>
     </section>
 
-    <!-- ECRÃ 2: JOGO -->
+    <!-- ======================================================================
+         ECRÃ 2: JOGO ATIVO (SELEÇÃO REVERSÍVEL + CONFIRMAR + PRÓXIMA)
+         ====================================================================== -->
     <section id="quizScreen" class="screen">
-      <div class="hud-bar">
-        <div class="hud-box">
+      <div class="hud-grid">
+        <div class="hud-card">
           <span>Jogador</span>
           <strong id="hudPlayer">—</strong>
         </div>
-        <div class="hud-box">
+        <div class="hud-card">
           <span>Pergunta</span>
-          <strong id="hudProgress">1 / 12</strong>
+          <strong id="hudQuestionNum">1 / 12</strong>
         </div>
-        <div class="hud-box">
+        <div class="hud-card">
           <span>Pontuação</span>
           <strong id="hudScore">0 pts</strong>
         </div>
-        <div class="hud-box" id="timerBox">
+        <div class="hud-card" id="hudTimerCard">
           <span>Tempo Restante</span>
           <strong id="hudTimer">10:00</strong>
         </div>
       </div>
 
-      <div class="progress-track">
-        <div class="progress-fill" id="progressBar"></div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
       </div>
 
-      <div class="competency-pill" id="questionCompetency">Competência</div>
-      <div class="question-text" id="questionText">A carregar pergunta...</div>
+      <div class="competency-badge" id="competencyBadge">📌 Competência</div>
+      <h2 class="question-heading" id="questionHeading">A carregar pergunta...</h2>
 
-      <div class="options-list" id="optionsContainer"></div>
+      <div class="options-stack" id="optionsStack"></div>
 
-      <div class="feedback-box" id="feedbackBox">
-        <strong id="feedbackTitle"></strong>
-        <span id="feedbackExplanation"></span>
+      <div class="selection-hint" id="selectionHint">
+        Clica numa opção para a selecionar. Podes mudar de escolha antes de confirmar.
       </div>
+
+      <div class="feedback-card" id="feedbackCard">
+        <strong class="feedback-title" id="feedbackTitle"></strong>
+        <span id="feedbackText"></span>
+      </div>
+
+      <button type="button" id="confirmAnswerBtn" class="btn btn-confirm" disabled>
+        ✔️ Confirmar Resposta
+      </button>
 
       <button type="button" id="nextQuestionBtn" class="btn btn-primary" style="display: none;">
         Próxima Pergunta ➡️
       </button>
     </section>
 
-    <!-- ECRÃ 3: RESULTADOS -->
+    <!-- ======================================================================
+         ECRÃ 3: PONTUAÇÃO FINAL E CLASSIFICAÇÃO LOCAL
+         ====================================================================== -->
     <section id="resultScreen" class="screen">
-      <div class="result-hero">
-        <h2 id="resultGreeting">Missão Concluída!</h2>
-        <p id="resultSubtitle" style="color: var(--text-muted);"></p>
-        <div class="final-score-big" id="finalScoreDisplay">0 pts</div>
-        <div class="stats-row">
-          <div class="stat-card">
-            <span>Respostas Certas</span>
-            <strong id="statCorrect">0 / 12</strong>
+      <div class="summary-hero">
+        <h2 id="resultTitle">Missão Concluída!</h2>
+        <p id="resultMeta" style="color: var(--ink-muted); font-weight: 600;"></p>
+        <div class="summary-score" id="finalScoreText">0 pts</div>
+        <div class="summary-metrics">
+          <div class="metric-box">
+            <span>Acertos</span>
+            <strong id="metricCorrect">0 / 12</strong>
           </div>
-          <div class="stat-card">
+          <div class="metric-box">
             <span>Precisão</span>
-            <strong id="statAccuracy">0%</strong>
+            <strong id="metricAccuracy">0%</strong>
           </div>
-          <div class="stat-card">
+          <div class="metric-box">
             <span>Tempo Restante</span>
-            <strong id="statTimeLeft">00:00</strong>
+            <strong id="metricTime">00:00</strong>
+          </div>
+          <div class="metric-box">
+            <span>Melhor Sequência</span>
+            <strong id="metricStreak">0x</strong>
           </div>
         </div>
       </div>
 
-      <div class="breakdown-section">
-        <h3>📊 Desempenho por Competência</h3>
-        <div class="comp-grid" id="competencyBreakdown"></div>
-      </div>
+      <div class="section-title">📊 Desempenho por Competência</div>
+      <div class="comp-breakdown" id="compBreakdown"></div>
 
-      <div class="leaderboard-section">
-        <h3>🏆 Classificação Local da Turma</h3>
+      <div class="section-title">🏆 Classificação Local (Este Dispositivo)</div>
+      <div class="leaderboard-wrap">
         <table>
           <thead>
             <tr>
@@ -736,6 +886,7 @@
               <th>Aluno</th>
               <th>Ano</th>
               <th>Acertos</th>
+              <th>Tempo</th>
               <th>Pontuação</th>
             </tr>
           </thead>
@@ -743,838 +894,965 @@
         </table>
       </div>
 
-      <div class="actions-footer">
+      <div class="end-actions">
         <button type="button" id="playAgainBtn" class="btn btn-primary">
           🔄 Jogar Novamente
+        </button>
+        <button type="button" id="backToStartBtn" class="btn btn-secondary">
+          🎓 Alterar Nome ou Ano
         </button>
       </div>
     </section>
   </div>
 
   <script>
-    const QUESTION_BANK = {
+    "use strict";
+
+    /* ========================================================================
+       1. BANCO DE PERGUNTAS POR ANO (7.º BASE, 8.º INTERMÉDIO, 9.º AVANÇADO)
+          12 perguntas por ano (2 por cada uma das 6 competências)
+       ======================================================================== */
+    const QUESTIONS_BY_GRADE = {
       7: [
         {
           competency: "Segurança na navegação",
-          question: "Estás a pesquisar imagens para um trabalho de Ciências e aparece uma janela a dizer «Parabéns! Ganhaste um iPhone! Clica aqui já!». O que deves fazer?",
+          question: "Estás a pesquisar informações para um trabalho escolar e surge uma janela a dizer «Parabéns! Ganhaste um telemóvel novo! Clica aqui já!». O que deves fazer?",
           options: [
-            "Clicar no botão para ver se é verdade",
-            "Fechar o aviso sem clicar na ligação e sair do site suspeito",
-            "Escrever o teu e-mail para receber o prémio",
-            "Partilhar o link no grupo da turma"
+            "Clicar na janela para ver se é verdadeira",
+            "Fechar o aviso sem clicar na ligação e prosseguir em sites de confiança",
+            "Escrever o teu e-mail e morada para reclamar o prémio",
+            "Partilhar a ligação no grupo da turma"
           ],
           correct: 1,
-          explanation: "Anúncios com prémios inesperados e urgentes são armadilhas comuns para instalar vírus ou roubar dados pessoais."
+          explanation: "Janelas pop-up com prémios fáceis e urgentes são armadilhas habituais para instalar malware ou recolher dados pessoais."
         },
         {
           competency: "Segurança na navegação",
-          question: "Como podes verificar rapidamente se uma página web usa uma ligação encriptada?",
+          question: "Como podes identificar rapidamente uma ligação web mais segura num site de consulta ou compras?",
           options: [
-            "O endereço começa por «https://» e mostra o ícone de cadeado",
-            "A página tem muitas cores e animações",
-            "O nome do site está escrito em letras maiúsculas",
-            "O site abre muito depressa no telemóvel"
+            "O endereço começa por «https://» e apresenta o ícone de cadeado",
+            "A página tem muitas cores e anúncios a piscar",
+            "O endereço está escrito apenas em letras maiúsculas",
+            "A página abre muito rápido sem qualquer verificação"
           ],
           correct: 0,
-          explanation: "O protocolo HTTPS (com cadeado) indica que a comunicação entre o teu navegador e o servidor está cifrada."
+          explanation: "O protocolo HTTPS indica que os dados trocados entre o navegador e o servidor estão cifrados."
         },
         {
           competency: "Proteção de dados",
-          question: "Vais criar uma conta num jogo online gratuito. Qual destas informações NÃO deves partilhar no teu perfil público?",
+          question: "Vais criar um perfil num jogo online aberto a outros jogadores. Qual destas informações NÃO deves publicar?",
           options: [
-            "Uma alcunha inventada (nickname)",
-            "A tua cor favorita",
-            "A morada da tua casa e o número de telemóvel",
-            "O nome da tua personagem favorita"
+            "Uma alcunha criativa (nickname)",
+            "A tua cor ou jogo favorito",
+            "A morada da tua casa e o teu número de telefone pessoal",
+            "Um avatar ilustrado"
           ],
           correct: 2,
-          explanation: "Dados como morada, telefone, escola ou horários revelam a tua localização real e nunca devem estar públicos."
+          explanation: "A morada, o telefone, a escola ou os horários são dados pessoais que revelam a tua localização e nunca devem ser partilhados publicamente."
         },
         {
           competency: "Proteção de dados",
-          question: "Porque deves evitar publicar fotografias em que se vê o emblema da tua escola ou a placa da tua rua?",
+          question: "Porque não deves publicar numa rede social pública a hora exata a que sais da escola todos os dias?",
           options: [
-            "Porque estraga a qualidade da fotografia",
-            "Porque permite a desconhecidos descobrir onde estudas ou moras",
-            "Porque ocupa demasiado espaço no telemóvel",
-            "Porque as redes sociais apagam essas fotos"
+            "Porque torna a publicação menos visível",
+            "Porque revela a tua rotina e localização habitual a pessoas desconhecidas",
+            "Porque impede que os amigos comentem",
+            "Porque ocupa mais espaço na conta"
           ],
           correct: 1,
-          explanation: "Pequenos detalhes visuais nas fotografias dão pistas sobre a tua rotina e localização física."
+          explanation: "Partilhar rotinas fixas e locais frequentes expõe informações pessoais que podem ser usadas de forma indevida."
         },
         {
           competency: "Palavras-passe",
-          question: "Qual destas palavras-passe é a mais segura para proteger a tua conta de e-mail?",
+          question: "Entre as opções seguintes, qual é a palavra-passe mais segura para uma conta escolar?",
           options: [
-            "12345678",
-            "joao2013",
-            "L1vr0#AzUl!94",
-            "password"
+            "123456789",
+            "ana2014",
+            "S0l#Verde!2026_Trilho",
+            "escola123"
           ],
           correct: 2,
-          explanation: "Uma palavra-passe forte combina letras maiúsculas, minúsculas, números e símbolos, sem usar nomes ou datas óbvias."
+          explanation: "Uma palavra-passe forte é comprida e mistura maiúsculas, minúsculas, números e símbolos, evitando nomes ou datas óbvias."
         },
         {
           competency: "Palavras-passe",
-          question: "O teu melhor amigo pede-te a tua palavra-passe para jogar na tua conta enquanto estás fora. O que deves fazer?",
+          question: "Um amigo pede-te a tua palavra-passe para entrar na tua conta enquanto estás ocupado. Qual é a atitude correta?",
           options: [
-            "Dar a palavra-passe porque é teu amigo",
-            "Recusar educadamente, pois as palavras-passe são pessoais e intransmissíveis",
-            "Escrever a palavra-passe num papel e deixar na mochila dele",
-            "Enviar por mensagem num grupo"
+            "Partilhar a palavra-passe porque é um amigo de confiança",
+            "Não partilhar a palavra-passe com colegas; as senhas são pessoais",
+            "Escrever a palavra-passe num papel e deixá-lo na secretária",
+            "Usar sempre a mesma palavra-passe em todo o lado"
           ],
           correct: 1,
-          explanation: "Nunca deves partilhar palavras-passe com ninguém (exceto com os teus pais/encarregados de educação se necessário)."
+          explanation: "As palavras-passe são pessoais e não devem ser partilhadas com colegas, mesmo quando há amizade."
         },
         {
           competency: "Ciberbullying",
-          question: "Num grupo de mensagens da turma, alguns colegas começam todos os dias a enviar comentários ofensivos e montagens a gozar com um aluno. Como se chama esta situação?",
+          question: "Num chat de grupo, alguns utilizadores enviam mensagens ofensivas repetidas a gozar com um colega todos os dias. Como agir?",
           options: [
-            "Ciberbullying",
-            "Phishing",
-            "Spam publicitário",
-            "Atualização de sistema"
+            "Rir com emojis para não passares a ser o alvo",
+            "Responder com insultos ainda mais graves",
+            "Guardar provas (capturas de ecrã), não alinhar, apoiar o colega e pedir ajuda a um adulto",
+            "Ignorar porque na internet nada tem impacto"
+          ],
+          correct: 2,
+          explanation: "No ciberbullying, é essencial não alimentar a agressão, guardar provas, apoiar a vítima e pedir ajuda a pais ou professores."
+        },
+        {
+          competency: "Ciberbullying",
+          question: "Alguém partilha sem autorização uma foto embaraçosa de um colega para o ridicularizar. Qual é a atitude responsável?",
+          options: [
+            "Reencaminhar para outros grupos de amigos",
+            "Não reencaminhar, denunciar na plataforma e avisar um adulto de confiança",
+            "Guardar a foto para mostrar no intervalo",
+            "Comentar a incentivar mais piadas"
+          ],
+          correct: 1,
+          explanation: "Reencaminhar conteúdos ofensivos espalha a humilhação; denunciar e avisar um adulto ajuda a travar o ciberbullying."
+        },
+        {
+          competency: "Phishing",
+          question: "Recebes um e-mail que parece ser de um serviço conhecido, mas tem erros de escrita e pede a tua palavra-passe numa ligação estranha. Que tipo de ataque é?",
+          options: [
+            "Phishing (mensagem fraudulenta)",
+            "Atualização de segurança oficial",
+            "Cópia de segurança automática",
+            "Filtro de correio legítimo"
           ],
           correct: 0,
-          explanation: "O ciberbullying consiste em agressões, humilhações ou exclusões repetidas através de meios digitais."
-        },
-        {
-          competency: "Ciberbullying",
-          question: "Se fores vítima ou testemunha de ciberbullying num chat, qual é a atitude correta?",
-          options: [
-            "Responder com insultos ainda piores",
-            "Apagar tudo e fingir que nada aconteceu",
-            "Guardar provas (capturas de ecrã), bloquear/denunciar e pedir ajuda a um adulto",
-            "Reencaminhar as mensagens para outros colegas se rirem"
-          ],
-          correct: 2,
-          explanation: "Guardar evidências (prints), bloquear os agressores e informar pais ou professores é fundamental para travar o problema."
+          explanation: "O phishing utiliza mensagens falsas e ligações enganosas para tentar roubar palavras-passe ou outros dados sensíveis."
         },
         {
           competency: "Phishing",
-          question: "Recebes um SMS que diz: «A sua encomenda está retida. Pague 1,99€ no link seguinte para desbloquear». Não estavas à espera de nenhuma encomenda. O que é isto?",
+          question: "Recebes uma SMS urgente a pedir dados pessoais através de um link curto e suspeito. O que deves fazer?",
           options: [
-            "Uma promoção oficial dos correios",
-            "Uma tentativa de phishing (smishing) para roubar dados bancários",
-            "Um erro do teu operador de telemóvel",
-            "Um aviso obrigatório do Governo"
+            "Clicar e preencher os dados para resolver depressa",
+            "Não clicar na ligação, apagar a mensagem e verificar pelos canais oficiais com um adulto",
+            "Responder à SMS com a tua palavra-passe",
+            "Reencaminhar para todos os contactos"
           ],
           correct: 1,
-          explanation: "Mensagens falsas a pedir pequenos pagamentos ou dados urgentes através de links suspeitos são tentativas de phishing."
-        },
-        {
-          competency: "Phishing",
-          question: "Qual é um sinal típico de um e-mail fraudulento (phishing)?",
-          options: [
-            "Vem do endereço oficial da escola sem links estranhos",
-            "Contém erros ortográficos, tom de urgência e um endereço de remetente estranho",
-            "Não pede qualquer dado pessoal nem palavra-passe",
-            "Tem o teu nome completo escrito corretamente"
-          ],
-          correct: 1,
-          explanation: "Urgência exagerada, erros de escrita e domínios falsos no remetente são pistas clássicas de phishing."
+          explanation: "Nunca se deve clicar em ligações suspeitas recebidas por SMS nem partilhar dados sensíveis por esse meio."
         },
         {
           competency: "Direitos de autor",
-          question: "Queres usar uma música famosa como fundo num vídeo que vais publicar online. O que deves ter em atenção?",
+          question: "Queres usar uma fotografia e uma música num trabalho escolar publicado online. O que respeita os direitos de autor?",
           options: [
-            "Tudo o que está na internet pode ser usado livremente sem autorização",
-            "As músicas têm direitos de autor e precisas de autorização ou de usar faixas com licença livre",
-            "Se o vídeo tiver menos de 1 minuto não existem direitos de autor",
-            "Basta mudar o título da música"
+            "Copiar qualquer ficheiro da internet sem citar ninguém",
+            "Usar recursos com licença permitida e indicar sempre a autoria ou fonte",
+            "Apagar o nome do autor para não ocupar espaço",
+            "Afirmar que foste tu que criaste tudo"
           ],
           correct: 1,
-          explanation: "Obras musicais, textos e imagens estão protegidos por direitos de autor, mesmo quando estão disponíveis online."
+          explanation: "Respeitar os direitos de autor implica usar conteúdos com autorização/licença adequada e referir sempre a autoria ou fonte."
         },
         {
           competency: "Direitos de autor",
-          question: "Para ilustrar um trabalho escolar, procuras fotografias que possam ser reutilizadas legalmente. Qual é a melhor prática?",
+          question: "Se uma imagem aparece nos resultados de um motor de busca, significa que podes usá-la sem qualquer regra?",
           options: [
-            "Copiar qualquer imagem do Google sem indicar a fonte",
-            "Usar bancos de imagens livres ou licenças Creative Commons e citar o autor/fonte",
-            "Cortar o nome do fotógrafo que aparece no canto da foto",
-            "Dizer que foste tu que tiraste a fotografia"
+            "Sim, tudo o que aparece online é livre",
+            "Não; é preciso verificar a licença de reutilização e indicar a fonte",
+            "Sim, desde que cortes a assinatura do autor",
+            "Sim, se for para um trabalho em grupo"
           ],
           correct: 1,
-          explanation: "Utilizar recursos com licenças abertas (como Creative Commons) e referenciar a fonte respeita os direitos de autor."
+          explanation: "Os motores de busca apenas mostram páginas da web; a imagem continua protegida por direitos de autor salvo licença livre."
         }
       ],
       8: [
         {
           competency: "Segurança na navegação",
-          question: "Ao acederes a um site de compras, notas que o endereço é «https://www.loja-descontos-seguros.xyz» e o navegador mostra um aviso de certificado inválido. O que significa?",
+          question: "Acedes a uma página que imita um portal conhecido, mas o domínio é «https://portal-escola-seguro.xyz» e o certificado apresenta aviso de segurança. Qual é a análise correta?",
           options: [
-            "O cadeado garante que a loja é 100% honesta",
-            "O certificado de segurança não é fidedigno e a ligação pode estar a ser intercetada",
-            "É apenas um problema na velocidade da internet",
-            "Significa que o site está em manutenção oficial"
+            "O início «https» garante que o site é sempre oficial e seguro",
+            "O domínio suspeito (.xyz) e o aviso de certificado indicam risco; deves sair de imediato",
+            "É apenas um erro visual sem qualquer consequência",
+            "Deves desativar os avisos de segurança do navegador"
           ],
           correct: 1,
-          explanation: "Um aviso de certificado inválido indica risco de interceção de dados ou falsificação do servidor, mesmo que apareça «https»."
+          explanation: "Domínios alternativos enganadores e avisos de certificado são sinais de alerta críticos para evitar fraude ou interceção."
         },
         {
           competency: "Segurança na navegação",
-          question: "Vais instalar uma extensão gratuita no navegador para mudar a cor dos temas, mas ela pede permissão para «Ler e alterar todos os teus dados em todos os websites». O que deves fazer?",
+          question: "Ao instalar uma extensão no navegador, esta pede acesso para «Ler e alterar dados em todos os sites que visitas». Como deves proceder?",
           options: [
-            "Aceitar, porque todas as extensões pedem isso",
-            "Recusar a instalação, pois a permissão é excessiva e pode espiar palavras-passe e navegação",
-            "Instalar e desligar o antivírus",
-            "Aceitar apenas em janela anónima"
+            "Aceitar sempre para a extensão funcionar sem falhas",
+            "Avaliar se a permissão é necessária; se for excessiva para a função, não instalar",
+            "Aceitar apenas em sites de notícias",
+            "Instalar e ignorar as permissões"
           ],
           correct: 1,
-          explanation: "Extensões maliciosas pedem permissões abusivas para capturar dados introduzidos nos sites que visitas."
+          explanation: "Permissões demasiado amplas em extensões podem permitir a leitura de informações sensíveis durante a navegação."
         },
         {
           competency: "Proteção de dados",
-          question: "Quando entras num site, aparece um aviso de cookies com os botões «Aceitar tudo» e «Gerir preferências». Qual é a opção mais amiga da tua privacidade?",
+          question: "Porque é arriscado publicar fotografias em tempo real com a localização GPS ativa durante férias fora de casa?",
           options: [
-            "Clicar sempre em «Aceitar tudo» para despachar",
-            "Abrir «Gerir preferências» e rejeitar cookies de publicidade/rastreamento desnecessários",
-            "Fechar o navegador e nunca mais usar a internet",
-            "Apagar o histórico depois de aceitar tudo"
+            "Porque reduz a resolução da câmara",
+            "Porque expõe a tua localização exata e sinaliza que a tua residência pode estar desocupada",
+            "Porque bloqueia a conta automaticamente",
+            "Porque impede o envio da fotografia"
           ],
           correct: 1,
-          explanation: "Rejeitar cookies não essenciais limita a recolha dos teus hábitos de navegação para perfis comerciais."
+          explanation: "A geolocalização em tempo real revela onde estás e cria riscos de privacidade e segurança física."
         },
         {
           competency: "Proteção de dados",
-          question: "Antes de publicar uma fotografia de grupo numa rede social pública, qual deve ser o teu procedimento?",
+          question: "Num site que pede consentimento para cookies, qual é a escolha mais protetora da tua privacidade?",
           options: [
-            "Publicar logo e identificar todos os colegas",
-            "Pedir autorização às pessoas que aparecem na foto e verificar se não há dados sensíveis visíveis",
-            "Publicar apenas à noite para ninguém ver",
-            "Colocar um filtro preto e branco"
+            "Clicar em «Aceitar tudo» sem ler",
+            "Rejeitar cookies de publicidade/rastreamento e manter apenas os essenciais",
+            "Partilhar o e-mail pessoal para receber ofertas",
+            "Ativar a partilha de dados com terceiros"
           ],
           correct: 1,
-          explanation: "O direito à imagem exige o consentimento das pessoas fotografadas antes da partilha online."
+          explanation: "Recusar cookies não essenciais reduz o rastreamento do teu perfil de navegação por redes de anúncios."
         },
         {
           competency: "Palavras-passe",
-          question: "Qual é o principal risco de utilizar exatamente a mesma palavra-passe no e-mail, nas redes sociais e numa plataforma de jogos?",
+          question: "Porque não deves reutilizar a mesma palavra-passe em várias contas online?",
           options: [
-            "O computador fica mais lento",
-            "Se um dos sites sofrer uma fuga de dados, os atacantes conseguem aceder a todas as tuas outras contas",
-            "As palavras-passe expiram ao fim de 7 dias",
-            "Não há risco se a palavra-passe tiver 8 caracteres"
+            "Porque o navegador apaga as senhas repetidas",
+            "Se uma plataforma sofrer uma fuga de dados, a mesma senha pode ser usada para invadir as outras contas",
+            "Porque diminui a velocidade de início de sessão",
+            "Porque impede usar letras maiúsculas"
           ],
           correct: 1,
-          explanation: "Este ataque chama-se «credential stuffing»: credenciais vazadas num serviço são testadas automaticamente noutros."
+          explanation: "Reutilizar senhas cria um efeito dominó: um vazamento num site coloca em risco todas as outras contas com a mesma chave."
         },
         {
           competency: "Palavras-passe",
-          question: "Qual é a forma mais segura e prática de gerir dezenas de palavras-passe diferentes e complexas?",
+          question: "Qual é a vantagem da Autenticação de Dois Fatores (2FA) na proteção de uma conta?",
           options: [
-            "Anotá-las todas nas notas não protegidas do telemóvel",
-            "Usar um gestor de palavras-passe fiável protegido por uma palavra-passe mestra forte",
-            "Usar sempre a mesma base e mudar apenas o número final (ex: senha1, senha2)",
-            "Enviá-las por e-mail para ti próprio"
+            "Exige um segundo fator de verificação além da palavra-passe, dificultando acessos não autorizados",
+            "Permite usar palavras-passe simples como «1234»",
+            "Dispensa qualquer cuidado com a palavra-passe",
+            "Partilha o acesso com outros utilizadores"
           ],
-          correct: 1,
-          explanation: "Os gestores de palavras-passe geram e guardam credenciais únicas e encriptadas para cada serviço."
+          correct: 0,
+          explanation: "Mesmo que alguém descubra a palavra-passe, a autenticação de dois fatores acrescenta uma segunda barreira de segurança."
         },
         {
           competency: "Ciberbullying",
-          question: "Um colega cria uma conta falsa com o nome e a foto de outro aluno para publicar mensagens embaraçosas. Que tipo de comportamento é este?",
+          question: "Num grupo online, criam sondagens ofensivas e excluem de propósito um colega para o humilhar. Qual é o impacto do comportamento de quem apoia ou reencaminha?",
           options: [
-            "Usurpação de identidade associada a ciberbullying",
-            "Apenas uma brincadeira inofensiva",
-            "Engenharia social bancária",
-            "Uso justo (fair use)"
+            "Não tem impacto porque a piada não foi criada por quem reencaminha",
+            "Reforça a agressão e aumenta o sofrimento e isolamento da vítima",
+            "Resolve o conflito mais depressa",
+            "Torna a mensagem anónima e inofensiva"
           ],
-          correct: 0,
-          explanation: "Criar perfis falsos para humilhar ou prejudicar alguém é uma forma grave de ciberbullying e pode constituir ilícito."
+          correct: 1,
+          explanation: "Apoiar, comentar ou reencaminhar conteúdos ofensivos amplia o ciberbullying e agrava o impacto sobre quem o sofre."
         },
         {
           competency: "Ciberbullying",
-          question: "Mesmo que não tenhas criado um meme ofensivo sobre um colega, o que acontece quando colocas «Gosto» ou partilhas esse conteúdo?",
+          question: "Qual é a sequência mais adequada ao presenciar uma situação grave de ciberbullying na escola?",
           options: [
-            "Nada, porque não foste o autor original",
-            "Amplificas o alcance da agressão e tornas-te cúmplice na propagação do ciberbullying",
-            "Ajudas a rede social a apagar o post mais depressa",
-            "Proteges a vítima ao mostrar o que se passa"
+            "Partilhar o conteúdo para avisar mais pessoas",
+            "Não participar na agressão, guardar provas, apoiar a vítima e comunicar à escola/adultos responsáveis",
+            "Ameaçar os agressores no chat público",
+            "Apagar todas as mensagens sem registo"
           ],
           correct: 1,
-          explanation: "Interagir positivamente ou partilhar conteúdos ofensivos aumenta a visibilidade e o impacto psicológico sobre a vítima."
+          explanation: "Agir com responsabilidade passa por não amplificar o assédio, recolher evidências e pedir apoio a adultos competentes."
         },
         {
           competency: "Phishing",
-          question: "Recebes um e-mail supostamente da plataforma de streaming a dizer «Falha no pagamento» com o link «http://netflix-suporte-pt.com/login». O que denuncia a fraude?",
+          question: "Recebes uma mensagem privada personalizada com o teu nome a oferecer um prémio exclusivo e a pedir login numa página externa parecida com a rede social. Como se chama este tipo de abordagem?",
           options: [
-            "O domínio não pertence ao site oficial (netflix.com) e usa HTTP sem encriptação",
-            "O e-mail menciona uma falha de pagamento",
-            "O link tem a palavra «login»",
-            "A mensagem está escrita em português"
+            "Spear phishing / mensagem fraudulenta direcionada",
+            "Atualização legítima do sistema",
+            "Verificação automática de perfil",
+            "Cópia de segurança local"
           ],
           correct: 0,
-          explanation: "Os atacantes registam domínios parecidos com os originais para enganar utilizadores desatentos."
+          explanation: "Mensagens direcionadas que imitam páginas de início de sessão procuram roubar credenciais de forma mais convincente."
         },
         {
           competency: "Phishing",
-          question: "Um suposto «técnico de suporte» envia-te mensagem privada no Discord a pedir o código de 6 dígitos que acabaste de receber por SMS para «verificar a tua conta». O que deves fazer?",
+          question: "Antes de clicares numa ligação num e-mail ou mensagem, o que ajuda a detetar uma fraude?",
           options: [
-            "Enviar o código rapidamente antes que expire",
-            "Nunca partilhar códigos de verificação; é uma tentativa de roubo da tua conta",
-            "Pedir-lhe o nome completo primeiro e depois enviar o código",
-            "Enviar apenas os primeiros 3 dígitos"
+            "Verificar o endereço real de destino e desconfiar de pedidos urgentes de dados ou senhas",
+            "Confiar apenas no logótipo exibido na mensagem",
+            "Clicar primeiro e ver se a página pede palavra-passe",
+            "Ignorar o remetente se o texto parecer apressado"
           ],
-          correct: 1,
-          explanation: "Códigos de verificação por SMS ou app servem exclusivamente para ti; ninguém do suporte legítimo os pede."
+          correct: 0,
+          explanation: "Analisar o endereço real e desconfiar de urgência artificial e pedidos de credenciais ajuda a evitar páginas falsas."
         },
         {
           competency: "Direitos de autor",
-          question: "Encontraste uma imagem com a licença Creative Commons «CC BY-NC». O que te permite fazer esta licença?",
+          question: "Uma imagem tem licença Creative Commons «CC BY». O que significa esta licença num trabalho escolar?",
           options: [
-            "Vender t-shirts com a imagem sem citar o autor",
-            "Partilhar e adaptar a obra para fins não comerciais, desde que atribuas o crédito ao autor",
-            "Registar a imagem como tua propriedade exclusiva",
-            "Usar a imagem apenas se pagares direitos de autor"
+            "Podes utilizar a imagem atribuindo sempre o devido crédito ao autor",
+            "Podes apagar o nome do autor e vender a imagem",
+            "Não podes usar a imagem em nenhuma circunstância",
+            "A imagem passa a ser tua sem limites"
           ],
-          correct: 1,
-          explanation: "«BY» exige atribuição de autoria e «NC» (Non-Commercial) proíbe a utilização com fins comerciais."
+          correct: 0,
+          explanation: "A licença CC BY permite reutilizar a obra desde que seja dado o crédito adequado ao seu criador."
         },
         {
           competency: "Direitos de autor",
-          question: "Descarregar filmes ou videojogos pagos gratuitamente através de sites piratas ou torrents não autorizados implica que riscos?",
+          question: "Porque é arriscado descarregar programas ou jogos pagos através de versões «pirateadas» em sites não oficiais?",
           options: [
-            "Apenas ocupa espaço no disco",
-            "Violação de direitos de autor e elevado risco de infetar o dispositivo com malware/ransomware",
-            "Melhora o desempenho da placa gráfica",
-            "É totalmente legal desde que não vendas os ficheiros"
+            "Porque violam direitos de autor e frequentemente trazem malware oculto",
+            "Porque funcionam apenas sem ligação à internet",
+            "Porque apagam sempre o navegador",
+            "Porque não têm qualquer desvantagem técnica"
           ],
-          correct: 1,
-          explanation: "Além de ser ilegal, o software e conteúdos piratas são um dos principais vetores de distribuição de malware."
+          correct: 0,
+          explanation: "Além da infração aos direitos de autor, ficheiros de origem duvidosa são usados com frequência para instalar vírus ou espiões."
         }
       ],
       9: [
         {
           competency: "Segurança na navegação",
-          question: "Estás numa rede Wi-Fi pública aberta num centro comercial sem VPN. Qual destas ações representa maior risco de ataque «Man-in-the-Middle» (interceção de tráfego)?",
+          question: "Um atacante regista o domínio «servicos-segur0s.pt» (substituindo o «o» por «0») para enganar utilizadores apressados. Como se chama esta técnica?",
           options: [
-            "Ler notícias num portal público sem iniciar sessão",
-            "Aceder ao homebanking ou a plataformas sem encriptação ponta-a-ponta",
-            "Consultar a previsão meteorológica",
-            "Ver horários de transportes públicos"
+            "Typosquatting / domínio enganador semelhante ao legítimo",
+            "Encriptação ponta-a-ponta",
+            "Autenticação biométrica local",
+            "Compressão de dados"
           ],
-          correct: 1,
-          explanation: "Em redes públicas não encriptadas, atacantes na mesma rede podem intercetar sessões e dados sensíveis se não houver proteção adequada."
+          correct: 0,
+          explanation: "O typosquatting usa endereços muito parecidos a domínios reais para enganar utilizadores distraídos e direcioná-los para sites falsos."
         },
         {
           competency: "Segurança na navegação",
-          question: "O que significa «typosquatting» quando escreves o endereço de um website na barra do navegador?",
+          question: "Qual é o principal risco de aceder a contas sensíveis numa rede Wi-Fi pública aberta sem proteção adicional?",
           options: [
-            "Um erro de ligação do servidor DNS do operador",
-            "O registo de domínios com erros ortográficos comuns (ex: «goggle.com») para levar utilizadores a sites falsos ou maliciosos",
-            "Um sistema automático que corrige URLs mal escritos",
-            "Uma técnica para acelerar o carregamento de páginas"
-          ],
-          correct: 1,
-          explanation: "O typosquatting explora erros de digitação frequentes para redirecionar vítimas para páginas de phishing ou malware."
-        },
-        {
-          competency: "Proteção de dados",
-          question: "De acordo com o RGPD (Regulamento Geral sobre a Proteção de Dados), o que é o «Direito ao Apagamento» (ou direito a ser esquecido)?",
-          options: [
-            "O direito de apagar o histórico do navegador de outra pessoa",
-            "O direito de solicitar a eliminação dos teus dados pessoais quando deixam de ser necessários ou retiras o consentimento",
-            "A obrigação de as empresas guardarem os teus dados para sempre",
-            "O direito de publicar dados de terceiros anonimamente"
-          ],
-          correct: 1,
-          explanation: "O RGPD garante aos cidadãos o controlo sobre os seus dados pessoais, incluindo o pedido de eliminação em determinadas condições."
-        },
-        {
-          competency: "Proteção de dados",
-          question: "Que informação sensível pode estar escondida nos «metadados EXIF» de uma fotografia original enviada como ficheiro sem compressão?",
-          options: [
-            "Apenas o número de likes que a foto vai ter",
-            "Coordenadas GPS exatas, data/hora e modelo do dispositivo usado",
-            "A palavra-passe do Wi-Fi de casa",
-            "O histórico de chamadas do telemóvel"
-          ],
-          correct: 1,
-          explanation: "Os ficheiros de imagem originais contêm metadados EXIF que podem revelar a geolocalização exata onde a foto foi tirada."
-        },
-        {
-          competency: "Palavras-passe",
-          question: "Entre os seguintes métodos de Autenticação Multifator (2FA/MFA), qual oferece maior resistência contra ataques de phishing em tempo real?",
-          options: [
-            "Código enviado por SMS",
-            "Pergunta de segurança («Qual o nome do teu primeiro animal?»)",
-            "Chave de segurança física (FIDO2/WebAuthn) ou Passkey vinculada ao domínio",
-            "Código enviado para o mesmo e-mail"
-          ],
-          correct: 2,
-          explanation: "As chaves FIDO2/Passkeys verificam criptograficamente o domínio do site, impedindo a autenticação em páginas falsas de phishing."
-        },
-        {
-          competency: "Palavras-passe",
-          question: "Porque é que uma «passphrase» longa (ex: «Comboio-Laranja-42-Nuvem!») é geralmente mais eficaz contra ataques de força bruta do que uma palavra curta com símbolos?",
-          options: [
-            "Porque os computadores não conseguem ler hífenes",
-            "Porque o comprimento elevado aumenta exponencialmente a entropia e o tempo necessário para testar combinações",
-            "Porque ocupa menos memória nos servidores",
-            "Porque dispensa a utilização de autenticação de dois fatores"
-          ],
-          correct: 1,
-          explanation: "Cada caractere adicional multiplica exponencialmente o espaço de combinações possíveis, tornando a quebra por força bruta inviável."
-        },
-        {
-          competency: "Ciberbullying",
-          question: "O que é o «doxxing» no contexto de assédio online e ciberbullying?",
-          options: [
-            "Criar um documento colaborativo para um trabalho de grupo",
-            "Pesquisar e divulgar publicamente dados privados de alguém (morada, telefone, documentos) sem consentimento para intimidar",
-            "Bloquear comentários ofensivos numa publicação",
-            "Denunciar uma conta falsa aos moderadores"
-          ],
-          correct: 1,
-          explanation: "O doxxing expõe informações pessoais privadas com o intuito de assediar, perseguir ou colocar a vítima em perigo físico."
-        },
-        {
-          competency: "Ciberbullying",
-          question: "Para que as capturas de ecrã (prints) de uma situação de ciberbullying tenham maior valor probatório junto da escola ou autoridades, o que deves preservar?",
-          options: [
-            "Recortar apenas o texto do insulto sem mostrar datas nem perfis",
-            "Guardar o ecrã completo com data, hora, identificador/URL do perfil agressor e manter as mensagens originais na plataforma",
-            "Editar a imagem para sublinhar a vermelho e apagar o resto",
-            "Copiar o texto para um ficheiro Word e apagar o chat original"
-          ],
-          correct: 1,
-          explanation: "Manter o contexto completo (identificadores, URLs, datas e registos originais) facilita a investigação técnica e legal."
-        },
-        {
-          competency: "Phishing",
-          question: "Qual é a diferença principal entre «Phishing» genérico e «Spear Phishing»?",
-          options: [
-            "O Spear Phishing só acontece por chamada telefónica",
-            "O Spear Phishing é altamente direcionado a uma pessoa ou organização específica, usando informações reais da vítima para parecer legítimo",
-            "O Spear Phishing não usa links nem anexos",
-            "O Phishing genérico é mais difícil de detetar que o Spear Phishing"
-          ],
-          correct: 1,
-          explanation: "No Spear Phishing, o atacante investiga previamente a vítima (nome, turma, interesses, contactos) para personalizar o engano."
-        },
-        {
-          competency: "Phishing",
-          question: "Recebes um ficheiro comprimido (.zip) por e-mail que contém um documento chamado «Fatura_Final.pdf.exe». Porque é extremamente perigoso abri-lo?",
-          options: [
-            "Porque ficheiros .zip não abrem no Windows",
-            "Porque utiliza uma dupla extensão para disfarçar um programa executável (.exe) malicioso como se fosse um PDF",
-            "Porque os ficheiros PDF têm sempre vírus",
-            "Porque o ficheiro vai apagar o monitor"
-          ],
-          correct: 1,
-          explanation: "A técnica de dupla extensão oculta o verdadeiro tipo de ficheiro executável (.exe), podendo instalar ransomware ou trojans ao clicar."
-        },
-        {
-          competency: "Direitos de autor",
-          question: "Uma obra entra em «Domínio Público» (regra geral na União Europeia, 70 anos após a morte do autor). O que significa isto na prática?",
-          options: [
-            "Que qualquer pessoa pode usar, adaptar e partilhar a obra livremente sem pedir autorização patrimonial",
-            "Que a obra foi apagada de todas as bibliotecas digitais",
-            "Que apenas o Estado pode utilizar a obra",
-            "Que a obra passa a ter licença comercial paga"
+            "A rede pode permitir interceção ou falsificação do ponto de acesso (ataques na rede local)",
+            "O ecrã perde o brilho automaticamente",
+            "O teclado deixa de funcionar",
+            "As palavras-passe ficam guardadas no servidor público"
           ],
           correct: 0,
-          explanation: "Quando expiram os direitos patrimoniais de autor, a obra integra o domínio público e pode ser livremente reutilizada."
+          explanation: "Redes públicas abertas oferecem menor confiança, podendo expor comunicações ou simular redes falsas se não houver cautela."
+        },
+        {
+          competency: "Proteção de dados",
+          question: "Que informação pode estar contida nos metadados (ex.: dados EXIF) de uma fotografia digital original não tratada?",
+          options: [
+            "Coordenadas geográficas, data/hora e dados do equipamento onde foi captada",
+            "A palavra-passe da rede doméstica",
+            "O saldo bancário do utilizador",
+            "A lista de contactos telefónicos"
+          ],
+          correct: 0,
+          explanation: "Fotografias originais podem incluir metadados com localização, data e dispositivo, revelando mais do que a imagem mostra."
+        },
+        {
+          competency: "Proteção de dados",
+          question: "No âmbito da proteção de dados pessoais (como o RGPD), o que significa o princípio da minimização dos dados?",
+          options: [
+            "Recolher e partilhar apenas os dados estritamente necessários para a finalidade pretendida",
+            "Publicar todos os dados pessoais para maior transparência",
+            "Guardar dados pessoais sem prazo limite",
+            "Exigir sempre morada e telefone em qualquer registo"
+          ],
+          correct: 0,
+          explanation: "A minimização dos dados consiste em limitar a recolha e exposição apenas ao que é realmente necessário."
+        },
+        {
+          competency: "Palavras-passe",
+          question: "Porque é que uma frase-passe longa (ex.: «Estrela-Azul-2026-Caderno!») tende a resistir melhor a tentativas automatizadas de adivinhação?",
+          options: [
+            "Porque o maior comprimento aumenta fortemente o número de combinações possíveis",
+            "Porque os sistemas ignoram letras maiúsculas",
+            "Porque não precisa de ser única por conta",
+            "Porque dispensa a proteção da conta"
+          ],
+          correct: 0,
+          explanation: "O comprimento é um fator decisivo: senhas mais longas aumentam exponencialmente o esforço para serem descobertas."
+        },
+        {
+          competency: "Palavras-passe",
+          question: "Entre os métodos de autenticação, porque são as chaves de acesso (passkeys) ou FIDO2 particularmente eficazes contra páginas falsas?",
+          options: [
+            "Porque estão associadas criptograficamente ao domínio legítimo e não se enviam por texto simples",
+            "Porque permitem usar a mesma senha em todos os sites",
+            "Porque são enviadas por e-mail aberto",
+            "Porque dispensam qualquer verificação"
+          ],
+          correct: 0,
+          explanation: "Esses mecanismos validam o domínio real de forma criptográfica, impedindo que a autenticação seja concluída num site falso."
+        },
+        {
+          competency: "Ciberbullying",
+          question: "O que caracteriza o «doxxing» quando associado a situações de assédio ou ciberbullying?",
+          options: [
+            "A divulgação intencional de dados privados de alguém (morada, contactos, informações pessoais) para intimidar ou expor",
+            "A criação de uma bibliografia num trabalho escolar",
+            "O bloqueio de um remetente indesejado",
+            "A correção ortográfica de uma mensagem"
+          ],
+          correct: 0,
+          explanation: "Expor dados privados de terceiros sem consentimento para assediar ou intimidar é uma prática grave de violação de privacidade e assédio."
+        },
+        {
+          competency: "Ciberbullying",
+          question: "Ao recolher provas de um caso de ciberbullying para apresentar à escola ou às autoridades, o que é mais importante manter?",
+          options: [
+            "O contexto completo (identificadores, datas/horas, URLs ou registos originais) sem adulterar imagens",
+            "Apenas um pequeno recorte sem data nem origem",
+            "Apenas a opinião de quem viu por alto",
+            "A destruição imediata de todos os registos"
+          ],
+          correct: 0,
+          explanation: "Preservar registos íntegros com contexto, datas e identificadores é essencial para uma análise rigorosa e responsável."
+        },
+        {
+          competency: "Phishing",
+          question: "Qual é a principal característica de um ataque de «spear phishing» face a uma mensagem fraudulenta genérica?",
+          options: [
+            "A personalização com dados específicos da vítima ou do seu contexto para aumentar a credibilidade",
+            "A ausência de qualquer objetivo de engano",
+            "O envio apenas para endereços inexistentes",
+            "A utilização exclusiva de páginas oficiais"
+          ],
+          correct: 0,
+          explanation: "O spear phishing adapta a mensagem a detalhes reais da pessoa ou do contexto para parecer mais autêntico."
+        },
+        {
+          competency: "Phishing",
+          question: "Recebes um ficheiro com dupla extensão como «documento_escola.pdf.exe». Qual é o perigo desta técnica?",
+          options: [
+            "Disfarçar um ficheiro executável (.exe) como se fosse um documento (.pdf) para levar à execução de código malicioso",
+            "Tornar o ficheiro impossível de apagar",
+            "Converter automaticamente o texto em áudio",
+            "Melhorar a segurança do PDF"
+          ],
+          correct: 0,
+          explanation: "A dupla extensão pode enganar quem olha apenas para «.pdf», quando na realidade o ficheiro é um executável potencialmente perigoso."
         },
         {
           competency: "Direitos de autor",
-          question: "Ao utilizares um gerador de Inteligência Artificial para criar imagens ou textos para um projeto escolar publicado online, qual é a atitude mais ética e transparente?",
+          question: "Qual é a diferença essencial entre citar corretamente uma fonte e cometer plágio?",
           options: [
-            "Apresentar o resultado como trabalho 100% manual sem qualquer referência",
-            "Indicar claramente que o conteúdo foi gerado/auxiliado por IA e verificar se não viola marcas registadas ou direitos de terceiros",
-            "Dizer que foi retirado da Wikipédia",
-            "Registar a ferramenta de IA em teu nome"
+            "Citar identifica a origem e dá crédito ao autor; o plágio apresenta ideias ou conteúdos de terceiros como próprios",
+            "Não há diferença se o conteúdo estiver online",
+            "Basta trocar duas palavras para deixar de ser plágio",
+            "O plágio só ocorre em livros impressos"
           ],
-          correct: 1,
-          explanation: "A transparência na atribuição (indicando o uso de IA) e o respeito pelos direitos de terceiros são pilares da integridade digital."
+          correct: 0,
+          explanation: "A citação adequada reconhece a autoria original, enquanto o plágio apropria-se indevidamente do trabalho de outra pessoa."
+        },
+        {
+          competency: "Direitos de autor",
+          question: "Quando se utiliza um recurso gerado por Inteligência Artificial num projeto escolar, qual é a conduta mais transparente e responsável?",
+          options: [
+            "Indicar de forma clara o apoio/geração por IA e verificar se não infringe direitos de terceiros ou regras do projeto",
+            "Ocultar sempre a ferramenta utilizada",
+            "Assumir autoria humana integral sem menção",
+            "Ignorar quaisquer termos de utilização"
+          ],
+          correct: 0,
+          explanation: "Declarar a utilização de IA e respeitar direitos de terceiros promove a transparência e a ética digital."
         }
       ]
     };
 
-    let selectedGrade = null;
-    let playerName = "";
-    let currentQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let correctCount = 0;
-    let streak = 0;
-    let timeRemaining = 600;
-    let timerInterval = null;
-    let questionStartTime = 0;
-    let competencyStats = {};
+    /* ========================================================================
+       2. ESTADO DA APLICAÇÃO
+       ======================================================================== */
+    const TOTAL_SECONDS = 600; // 10:00
+    const STORAGE_KEY = "seguranet_3ciclo_leaderboard_final_v1";
 
-    function getEl(id) {
-      return document.getElementById(id);
+    const state = {
+      playerName: "",
+      selectedGrade: null, // 7, 8 ou 9
+      questions: [],
+      currentIndex: 0,
+      selectedOptionIndex: null, // Escolha temporária antes de confirmar
+      isConfirmed: false,        // Bloqueia alterações apenas após confirmar
+      score: 0,
+      correctCount: 0,
+      streak: 0,
+      bestStreak: 0,
+      timeLeft: TOTAL_SECONDS,
+      questionStartMs: 0,
+      timerId: null,
+      compStats: {}
+    };
+
+    /* ========================================================================
+       3. ELEMENTOS DOM
+       ======================================================================== */
+    const el = {
+      headerBadge: document.getElementById("headerBadge"),
+      startScreen: document.getElementById("startScreen"),
+      quizScreen: document.getElementById("quizScreen"),
+      resultScreen: document.getElementById("resultScreen"),
+
+      startForm: document.getElementById("startForm"),
+      playerNameInput: document.getElementById("playerNameInput"),
+      nameNote: document.getElementById("nameNote"),
+      gradeSelector: document.getElementById("gradeSelector"),
+      gradeNote: document.getElementById("gradeNote"),
+      startAlert: document.getElementById("startAlert"),
+      startBtn: document.getElementById("startBtn"),
+
+      hudPlayer: document.getElementById("hudPlayer"),
+      hudQuestionNum: document.getElementById("hudQuestionNum"),
+      hudScore: document.getElementById("hudScore"),
+      hudTimer: document.getElementById("hudTimer"),
+      hudTimerCard: document.getElementById("hudTimerCard"),
+      progressBar: document.getElementById("progressBar"),
+
+      competencyBadge: document.getElementById("competencyBadge"),
+      questionHeading: document.getElementById("questionHeading"),
+      optionsStack: document.getElementById("optionsStack"),
+      selectionHint: document.getElementById("selectionHint"),
+
+      feedbackCard: document.getElementById("feedbackCard"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackText: document.getElementById("feedbackText"),
+
+      confirmAnswerBtn: document.getElementById("confirmAnswerBtn"),
+      nextQuestionBtn: document.getElementById("nextQuestionBtn"),
+
+      resultTitle: document.getElementById("resultTitle"),
+      resultMeta: document.getElementById("resultMeta"),
+      finalScoreText: document.getElementById("finalScoreText"),
+      metricCorrect: document.getElementById("metricCorrect"),
+      metricAccuracy: document.getElementById("metricAccuracy"),
+      metricTime: document.getElementById("metricTime"),
+      metricStreak: document.getElementById("metricStreak"),
+      compBreakdown: document.getElementById("compBreakdown"),
+      leaderboardBody: document.getElementById("leaderboardBody"),
+      playAgainBtn: document.getElementById("playAgainBtn"),
+      backToStartBtn: document.getElementById("backToStartBtn")
+    };
+
+    /* ========================================================================
+       4. FUNÇÕES AUXILIARES
+       ======================================================================== */
+    function formatClock(sec) {
+      const safe = Math.max(0, Math.floor(Number(sec) || 0));
+      const min = Math.floor(safe / 60);
+      const rem = safe % 60;
+      return `${String(min).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
     }
 
-    function updateFormStatus() {
-      const nameInput = getEl("playerNameInput");
-      const nameMsg = getEl("nameValidationMsg");
-      const gradeMsg = getEl("gradeValidationMsg");
-      const startBtn = getEl("startGameBtn");
-      const alertBox = getEl("formAlert");
-
-      const cleanName = nameInput ? nameInput.value.trim() : "";
-      const hasName = cleanName.length >= 1;
-      const hasGrade = selectedGrade === 7 || selectedGrade === 8 || selectedGrade === 9;
-
-      if (nameInput && nameMsg) {
-        if (!hasName) {
-          nameInput.classList.remove("valid");
-          nameInput.classList.add("invalid");
-          nameMsg.textContent = "O nome é obrigatório para iniciar o jogo.";
-          nameMsg.className = "validation-msg error";
-        } else {
-          nameInput.classList.remove("invalid");
-          nameInput.classList.add("valid");
-          nameMsg.textContent = `Nome registado: ${cleanName}`;
-          nameMsg.className = "validation-msg ok";
-        }
+    function shuffleList(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
       }
-
-      if (gradeMsg) {
-        if (!hasGrade) {
-          gradeMsg.textContent = "Escolhe uma opção: 7.º Ano, 8.º Ano ou 9.º Ano.";
-          gradeMsg.className = "validation-msg error";
-        } else {
-          gradeMsg.textContent = `Ano de escolaridade selecionado: ${selectedGrade}.º Ano`;
-          gradeMsg.className = "validation-msg ok";
-        }
-      }
-
-      if (startBtn) {
-        if (hasName && hasGrade) {
-          startBtn.classList.add("ready-pulse");
-          if (alertBox) {
-            alertBox.classList.remove("show");
-            alertBox.textContent = "";
-          }
-        } else {
-          startBtn.classList.remove("ready-pulse");
-        }
-      }
-
-      return { hasName, hasGrade, cleanName };
+      return arr;
     }
 
-    function selectGradeValue(gradeNum) {
-      selectedGrade = Number(gradeNum);
-      document.querySelectorAll(".grade-card").forEach((card) => {
-        const isMatch = Number(card.getAttribute("data-grade")) === selectedGrade;
+    function showScreen(activeScreen) {
+      [el.startScreen, el.quizScreen, el.resultScreen].forEach((s) => {
+        s.classList.toggle("active", s === activeScreen);
+      });
+    }
+
+    function stopTimer() {
+      if (state.timerId !== null) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ========================================================================
+       5. VALIDAÇÃO OBRIGATÓRIA DO NOME E DO ANO DE ESCOLARIDADE
+       ======================================================================== */
+    function validateStartInputs(showAlertIfInvalid = false) {
+      const trimmedName = el.playerNameInput.value.trim();
+      const validName = trimmedName.length >= 2;
+      const validGrade = state.selectedGrade === 7 || state.selectedGrade === 8 || state.selectedGrade === 9;
+
+      el.playerNameInput.classList.remove("is-valid", "is-invalid");
+      if (trimmedName.length === 0) {
+        el.nameNote.textContent = "O nome é obrigatório (mínimo 2 letras).";
+        el.nameNote.className = "validation-note error";
+        if (showAlertIfInvalid) el.playerNameInput.classList.add("is-invalid");
+      } else if (!validName) {
+        el.nameNote.textContent = "Escreve pelo menos 2 letras para o teu nome.";
+        el.nameNote.className = "validation-note error";
+        el.playerNameInput.classList.add("is-invalid");
+      } else {
+        el.nameNote.textContent = `✓ Nome válido: ${trimmedName}`;
+        el.nameNote.className = "validation-note ok";
+        el.playerNameInput.classList.add("is-valid");
+      }
+
+      if (validGrade) {
+        el.gradeNote.textContent = `✓ Ano de escolaridade selecionado: ${state.selectedGrade}.º Ano`;
+        el.gradeNote.className = "validation-note ok";
+      } else {
+        el.gradeNote.textContent = "Seleciona o 7.º, 8.º ou 9.º Ano para avançar.";
+        el.gradeNote.className = "validation-note error";
+      }
+
+      const canStart = validName && validGrade;
+      el.startBtn.disabled = !canStart;
+
+      if (canStart) {
+        el.startAlert.classList.remove("visible");
+        el.startAlert.textContent = "";
+      } else if (showAlertIfInvalid) {
+        const missing = [];
+        if (!validName) missing.push("o teu nome (mínimo 2 letras)");
+        if (!validGrade) missing.push("o teu ano de escolaridade (7.º, 8.º ou 9.º Ano)");
+        el.startAlert.textContent = `Para iniciar o desafio, preenche ${missing.join(" e ")}.`;
+        el.startAlert.classList.add("visible");
+      }
+
+      return { validName, validGrade, canStart, trimmedName };
+    }
+
+    function setSelectedGrade(gradeNumber) {
+      const parsed = Number(gradeNumber);
+      if (![7, 8, 9].includes(parsed)) return;
+
+      state.selectedGrade = parsed;
+      const cards = el.gradeSelector.querySelectorAll(".grade-option");
+      cards.forEach((card) => {
+        const cardGrade = Number(card.getAttribute("data-grade"));
+        const isMatch = cardGrade === parsed;
         card.classList.toggle("selected", isMatch);
         card.setAttribute("aria-pressed", isMatch ? "true" : "false");
       });
-      updateFormStatus();
+
+      validateStartInputs(false);
     }
 
-    function switchScreen(screenId) {
-      ["startScreen", "quizScreen", "resultScreen"].forEach((id) => {
-        const el = getEl(id);
-        if (el) el.classList.toggle("active", id === screenId);
-      });
-    }
-
-    function shuffleArray(arr) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = copy[i];
-        copy[i] = copy[j];
-        copy[j] = temp;
-      }
-      return copy;
-    }
-
-    function formatTime(seconds) {
-      const safeSec = Math.max(0, Number(seconds) || 0);
-      const m = Math.floor(safeSec / 60);
-      const s = safeSec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function startGame() {
-      const status = updateFormStatus();
-      const alertBox = getEl("formAlert");
-      const nameInput = getEl("playerNameInput");
-
-      if (!status.hasName && !status.hasGrade) {
-        if (alertBox) {
-          alertBox.textContent = "Atenção: escreve o teu nome e seleciona o teu ano de escolaridade (7.º, 8.º ou 9.º Ano) antes de iniciar.";
-          alertBox.classList.add("show");
-        }
-        if (nameInput) nameInput.focus();
-        return;
-      }
-
-      if (!status.hasName) {
-        if (alertBox) {
-          alertBox.textContent = "Atenção: tens de escrever o teu nome para começar o jogo.";
-          alertBox.classList.add("show");
-        }
-        if (nameInput) nameInput.focus();
-        return;
-      }
-
-      if (!status.hasGrade) {
-        if (alertBox) {
-          alertBox.textContent = "Atenção: tens de escolher o teu ano de escolaridade (7.º, 8.º ou 9.º Ano).";
-          alertBox.classList.add("show");
+    /* ========================================================================
+       6. INÍCIO E TEMPORIZADOR DE 10:00
+       ======================================================================== */
+    function beginGame() {
+      const check = validateStartInputs(true);
+      if (!check.canStart) {
+        if (!check.validName) {
+          el.playerNameInput.focus();
         }
         return;
       }
 
-      playerName = status.cleanName;
-      currentQuestions = shuffleArray(QUESTION_BANK[selectedGrade]);
-      currentIndex = 0;
-      score = 0;
-      correctCount = 0;
-      streak = 0;
-      timeRemaining = 600;
-      competencyStats = {};
+      state.playerName = check.trimmedName;
 
-      currentQuestions.forEach((q) => {
-        if (!competencyStats[q.competency]) {
-          competencyStats[q.competency] = { correct: 0, total: 0 };
-        }
-        competencyStats[q.competency].total += 1;
+      // Clona, baralha perguntas e baralha opções preservando a resposta correta
+      const rawQuestions = QUESTIONS_BY_GRADE[state.selectedGrade];
+      state.questions = shuffleList(rawQuestions).map((q) => {
+        const tagged = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correct
+        }));
+        const shuffledOpts = shuffleList(tagged);
+        return {
+          competency: q.competency,
+          question: q.question,
+          options: shuffledOpts.map((item) => item.text),
+          correct: shuffledOpts.findIndex((item) => item.isCorrect),
+          explanation: q.explanation
+        };
       });
 
-      getEl("hudPlayer").textContent = `${playerName} (${selectedGrade}.º)`;
-      getEl("headerBadge").textContent = `${selectedGrade}.º Ano • 10:00 min`;
-      getEl("hudScore").textContent = "0 pts";
-      getEl("hudTimer").textContent = formatTime(timeRemaining);
-      getEl("timerBox").classList.remove("timer-warn");
+      state.currentIndex = 0;
+      state.selectedOptionIndex = null;
+      state.isConfirmed = false;
+      state.score = 0;
+      state.correctCount = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.timeLeft = TOTAL_SECONDS;
+      state.compStats = {};
 
-      switchScreen("quizScreen");
-      startTimer();
+      state.questions.forEach((q) => {
+        if (!state.compStats[q.competency]) {
+          state.compStats[q.competency] = { correct: 0, total: 0 };
+        }
+        state.compStats[q.competency].total += 1;
+      });
+
+      el.hudPlayer.textContent = `${state.playerName} (${state.selectedGrade}.º)`;
+      el.headerBadge.textContent = `${state.selectedGrade}.º Ano • 10:00`;
+      el.hudScore.textContent = "0 pts";
+      el.hudTimer.textContent = formatClock(state.timeLeft);
+      el.hudTimerCard.classList.remove("urgent");
+
+      showScreen(el.quizScreen);
+      startCountdown();
       renderQuestion();
     }
 
-    function startTimer() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        timeRemaining -= 1;
-        getEl("hudTimer").textContent = formatTime(timeRemaining);
+    function startCountdown() {
+      stopTimer();
+      state.timerId = setInterval(() => {
+        state.timeLeft -= 1;
+        const safeTime = Math.max(0, state.timeLeft);
+        el.hudTimer.textContent = formatClock(safeTime);
 
-        if (timeRemaining <= 60) {
-          getEl("timerBox").classList.add("timer-warn");
+        if (safeTime <= 60) {
+          el.hudTimerCard.classList.add("urgent");
         }
 
-        if (timeRemaining <= 0) {
-          clearInterval(timerInterval);
-          finishGame(true);
+        if (safeTime <= 0) {
+          stopTimer();
+          finishQuiz(true);
         }
       }, 1000);
     }
 
+    /* ========================================================================
+       7. SELEÇÃO REVERSÍVEL, CONFIRMAÇÃO E TRANSIÇÃO DE PERGUNTAS
+       ======================================================================== */
     function renderQuestion() {
-      const q = currentQuestions[currentIndex];
-      questionStartTime = Date.now();
+      const q = state.questions[state.currentIndex];
+      state.selectedOptionIndex = null;
+      state.isConfirmed = false;
+      state.questionStartMs = Date.now();
 
-      getEl("hudProgress").textContent = `${currentIndex + 1} / ${currentQuestions.length}`;
-      getEl("progressBar").style.width = `${(currentIndex / currentQuestions.length) * 100}%`;
-      getEl("questionCompetency").textContent = `📌 ${q.competency}`;
-      getEl("questionText").textContent = q.question;
+      el.hudQuestionNum.textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      el.progressBar.style.width = `${(state.currentIndex / state.questions.length) * 100}%`;
+      el.competencyBadge.textContent = `📌 ${q.competency}`;
+      el.questionHeading.textContent = q.question;
 
-      const feedbackBox = getEl("feedbackBox");
-      feedbackBox.className = "feedback-box";
+      el.feedbackCard.className = "feedback-card";
+      el.feedbackTitle.textContent = "";
+      el.feedbackText.textContent = "";
 
-      const nextBtn = getEl("nextQuestionBtn");
-      nextBtn.style.display = "none";
+      el.selectionHint.textContent = "Seleciona uma opção. Podes alterar a tua escolha antes de confirmar.";
 
-      const optionsContainer = getEl("optionsContainer");
-      optionsContainer.innerHTML = "";
+      el.confirmAnswerBtn.style.display = "inline-flex";
+      el.confirmAnswerBtn.disabled = true;
+      el.nextQuestionBtn.style.display = "none";
 
+      el.optionsStack.innerHTML = "";
       const letters = ["A", "B", "C", "D"];
+
       q.options.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "option-btn";
-        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
-        btn.addEventListener("click", () => handleAnswer(idx, btn));
-        optionsContainer.appendChild(btn);
+        btn.className = "option-item";
+        btn.setAttribute("data-opt-index", String(idx));
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${escapeHtml(optText)}</span>`;
+        btn.addEventListener("click", () => selectOption(idx));
+        el.optionsStack.appendChild(btn);
       });
     }
 
-    function handleAnswer(selectedIndex, clickedBtn) {
-      const q = currentQuestions[currentIndex];
-      const allBtns = getEl("optionsContainer").querySelectorAll(".option-btn");
-      allBtns.forEach((b) => {
-        b.disabled = true;
+    function selectOption(idx) {
+      // Só permite selecionar ou alterar enquanto a pergunta ainda não foi confirmada
+      if (state.isConfirmed) return;
+
+      state.selectedOptionIndex = idx;
+      const letters = ["A", "B", "C", "D"];
+      const allButtons = el.optionsStack.querySelectorAll(".option-item");
+
+      allButtons.forEach((btn, i) => {
+        btn.classList.toggle("selected", i === idx);
       });
 
-      const isCorrect = selectedIndex === q.correct;
-      const elapsedSeconds = (Date.now() - questionStartTime) / 1000;
-      const feedbackBox = getEl("feedbackBox");
-      const feedbackTitle = getEl("feedbackTitle");
-      const feedbackExplanation = getEl("feedbackExplanation");
+      el.selectionHint.textContent = `Opção ${letters[idx]} selecionada (podes alterar ou clicar em "Confirmar Resposta").`;
+      el.confirmAnswerBtn.disabled = false;
+    }
 
-      if (isCorrect) {
-        clickedBtn.classList.add("correct");
-        correctCount += 1;
-        streak += 1;
-        competencyStats[q.competency].correct += 1;
+    function confirmCurrentAnswer() {
+      if (state.isConfirmed || state.selectedOptionIndex === null) return;
 
-        const speedBonus = elapsedSeconds <= 15 ? 25 : elapsedSeconds <= 30 ? 10 : 0;
-        const streakBonus = streak >= 3 ? 15 : 0;
-        const gained = 100 + speedBonus + streakBonus;
-        score += gained;
+      state.isConfirmed = true;
+      const q = state.questions[state.currentIndex];
+      const chosenIdx = state.selectedOptionIndex;
+      const allButtons = el.optionsStack.querySelectorAll(".option-item");
 
-        feedbackBox.className = "feedback-box show success";
-        feedbackTitle.textContent = `✅ Resposta Correta! (+${gained} pontos)`;
+      // Bloqueia todas as opções após confirmação explícita
+      allButtons.forEach((btn) => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+      });
+
+      const isRight = chosenIdx === q.correct;
+      const elapsedSec = (Date.now() - state.questionStartMs) / 1000;
+
+      if (isRight) {
+        allButtons[chosenIdx].classList.add("correct");
+        state.correctCount += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+        state.compStats[q.competency].correct += 1;
+
+        const speedBonus = elapsedSec <= 15 ? 25 : elapsedSec <= 30 ? 10 : 0;
+        const streakBonus = state.streak >= 3 ? 15 : 0;
+        const pointsEarned = 100 + speedBonus + streakBonus;
+        state.score += pointsEarned;
+
+        el.feedbackCard.className = "feedback-card visible is-correct";
+        el.feedbackTitle.textContent = `✅ Resposta Confirmada e Correta! (+${pointsEarned} pts)`;
+        el.selectionHint.textContent = "Resposta validada.";
       } else {
-        clickedBtn.classList.add("wrong");
-        allBtns[q.correct].classList.add("correct");
-        streak = 0;
+        allButtons[chosenIdx].classList.add("wrong");
+        allButtons[q.correct].classList.add("correct");
+        state.streak = 0;
 
-        feedbackBox.className = "feedback-box show error";
-        feedbackTitle.textContent = "❌ Resposta Incorreta";
+        el.feedbackCard.className = "feedback-card visible is-wrong";
+        el.feedbackTitle.textContent = "❌ Resposta Confirmada — Incorreta";
+        el.selectionHint.textContent = "Resposta validada.";
       }
 
-      getEl("hudScore").textContent = `${score} pts`;
-      feedbackExplanation.textContent = q.explanation;
+      el.hudScore.textContent = `${state.score} pts`;
+      el.feedbackText.textContent = q.explanation;
 
-      const nextBtn = getEl("nextQuestionBtn");
-      nextBtn.textContent =
-        currentIndex < currentQuestions.length - 1
+      // Esconde o botão Confirmar e exibe o botão de avanço
+      el.confirmAnswerBtn.style.display = "none";
+      el.nextQuestionBtn.textContent =
+        state.currentIndex < state.questions.length - 1
           ? "Próxima Pergunta ➡️"
           : "🏁 Ver Pontuação Final";
-      nextBtn.style.display = "inline-flex";
+      el.nextQuestionBtn.style.display = "inline-flex";
     }
 
-    function finishGame(timeExpired) {
-      clearInterval(timerInterval);
-      getEl("progressBar").style.width = "100%";
+    function goToNextStep() {
+      if (!state.isConfirmed) return;
 
-      const totalQ = currentQuestions.length;
-      const accuracy = Math.round((correctCount / totalQ) * 100);
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        finishQuiz(false);
+      }
+    }
 
-      getEl("resultGreeting").textContent = timeExpired
-        ? `⏰ Tempo Esgotado, ${playerName}!`
-        : `🎉 Parabéns, ${playerName}!`;
+    /* ========================================================================
+       8. ECRÃ FINAL E CLASSIFICAÇÃO LOCAL (localStorage)
+       ======================================================================== */
+    function finishQuiz(timedOut) {
+      stopTimer();
+      el.progressBar.style.width = "100%";
 
-      getEl("resultSubtitle").textContent =
-        `Nível concluído: ${selectedGrade}.º Ano • Segurança Digital SeguraNet`;
+      const totalQuestions = state.questions.length;
+      const accuracy = Math.round((state.correctCount / totalQuestions) * 100);
+      const remainingSafe = Math.max(0, state.timeLeft);
 
-      getEl("finalScoreDisplay").textContent = `${score} pontos`;
-      getEl("statCorrect").textContent = `${correctCount} / ${totalQ}`;
-      getEl("statAccuracy").textContent = `${accuracy}%`;
-      getEl("statTimeLeft").textContent = formatTime(timeRemaining);
+      el.resultTitle.textContent = timedOut
+        ? `⏰ Tempo Esgotado, ${state.playerName}!`
+        : `🎉 Missão Concluída, ${state.playerName}!`;
 
-      const breakdownEl = getEl("competencyBreakdown");
-      breakdownEl.innerHTML = "";
-      Object.entries(competencyStats).forEach(([comp, data]) => {
-        const ratio = data.correct / data.total;
-        const badgeClass = ratio === 1 ? "good" : ratio >= 0.5 ? "mid" : "low";
-        const item = document.createElement("div");
-        item.className = "comp-item";
-        item.innerHTML = `
-          <span>${comp}</span>
-          <span class="comp-badge ${badgeClass}">${data.correct} / ${data.total}</span>
+      el.resultMeta.textContent =
+        `Ano de escolaridade: ${state.selectedGrade}.º Ano • SeguraNet Quiz Game`;
+
+      el.finalScoreText.textContent = `${state.score} pts`;
+      el.metricCorrect.textContent = `${state.correctCount} / ${totalQuestions}`;
+      el.metricAccuracy.textContent = `${accuracy}%`;
+      el.metricTime.textContent = formatClock(remainingSafe);
+      el.metricStreak.textContent = `${state.bestStreak}x`;
+
+      // Desempenho por competência
+      el.compBreakdown.innerHTML = "";
+      Object.entries(state.compStats).forEach(([compName, stats]) => {
+        const ratio = stats.total > 0 ? stats.correct / stats.total : 0;
+        const pillClass = ratio === 1 ? "high" : ratio >= 0.5 ? "mid" : "low";
+        const row = document.createElement("div");
+        row.className = "comp-row";
+        row.innerHTML = `
+          <span>${escapeHtml(compName)}</span>
+          <span class="pill-score ${pillClass}">${stats.correct} / ${stats.total}</span>
         `;
-        breakdownEl.appendChild(item);
+        el.compBreakdown.appendChild(row);
       });
 
-      saveAndRenderLeaderboard({
-        name: playerName,
-        grade: `${selectedGrade}.º Ano`,
-        correct: `${correctCount}/${totalQ}`,
-        score: score
-      });
+      const entry = {
+        id: Date.now(),
+        name: state.playerName,
+        grade: `${state.selectedGrade}.º Ano`,
+        correct: `${state.correctCount}/${totalQuestions}`,
+        timeLeft: formatClock(remainingSafe),
+        score: state.score
+      };
 
-      switchScreen("resultScreen");
+      updateLeaderboard(entry);
+      showScreen(el.resultScreen);
     }
 
-    function saveAndRenderLeaderboard(entry) {
-      const storageKey = "seguranet_3ciclo_leaderboard_v2";
-      let board = [];
+    function readLeaderboard() {
       try {
-        board = JSON.parse(localStorage.getItem(storageKey)) || [];
-      } catch (e) {
-        board = [];
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function updateLeaderboard(currentEntry) {
+      let list = readLeaderboard();
+      list.push(currentEntry);
+      list.sort((a, b) => b.score - a.score);
+      list = list.slice(0, 12);
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {
+        // Ignora falhas de armazenamento local em contextos restritos
       }
 
-      board.push(entry);
-      board.sort((a, b) => b.score - a.score);
-      board = board.slice(0, 10);
-
-      try {
-        localStorage.setItem(storageKey, JSON.stringify(board));
-      } catch (e) {}
-
-      const tbody = getEl("leaderboardBody");
-      tbody.innerHTML = "";
-      board.forEach((row, index) => {
+      el.leaderboardBody.innerHTML = "";
+      list.forEach((item, index) => {
         const tr = document.createElement("tr");
+        if (item.id === currentEntry.id) {
+          tr.classList.add("current-player-row");
+        }
         tr.innerHTML = `
           <td><strong>${index + 1}º</strong></td>
-          <td>${row.name}</td>
-          <td>${row.grade}</td>
-          <td>${row.correct}</td>
-          <td><strong>${row.score} pts</strong></td>
+          <td>${escapeHtml(item.name)}</td>
+          <td>${escapeHtml(item.grade)}</td>
+          <td>${escapeHtml(item.correct)}</td>
+          <td>${escapeHtml(item.timeLeft)}</td>
+          <td><strong>${item.score} pts</strong></td>
         `;
-        tbody.appendChild(tr);
+        el.leaderboardBody.appendChild(tr);
       });
     }
 
-    // Delegação global para máxima compatibilidade
-    document.addEventListener("click", (event) => {
-      const card = event.target.closest(".grade-card");
-      if (card) {
-        selectGradeValue(card.getAttribute("data-grade"));
-        return;
-      }
+    /* ========================================================================
+       9. LIGAÇÃO DE EVENTOS
+       ======================================================================== */
+    el.playerNameInput.addEventListener("input", () => validateStartInputs(false));
+    el.playerNameInput.addEventListener("change", () => validateStartInputs(false));
 
-      if (event.target.closest("#startGameBtn")) {
-        event.preventDefault();
-        startGame();
-        return;
-      }
-
-      if (event.target.closest("#nextQuestionBtn")) {
-        event.preventDefault();
-        currentIndex += 1;
-        if (currentIndex < currentQuestions.length) {
-          renderQuestion();
-        } else {
-          finishGame(false);
-        }
-        return;
-      }
-
-      if (event.target.closest("#playAgainBtn")) {
-        event.preventDefault();
-        getEl("headerBadge").textContent = "Duração: 10:00 min";
-        updateFormStatus();
-        switchScreen("startScreen");
-      }
+    el.gradeSelector.addEventListener("click", (event) => {
+      const btn = event.target.closest(".grade-option");
+      if (!btn) return;
+      setSelectedGrade(btn.getAttribute("data-grade"));
     });
 
-    document.addEventListener("keydown", (event) => {
-      const card = event.target.closest ? event.target.closest(".grade-card") : null;
-      if (card && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        selectGradeValue(card.getAttribute("data-grade"));
-      }
+    el.startForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      beginGame();
     });
 
-    const startForm = getEl("startForm");
-    if (startForm) {
-      startForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        startGame();
-      });
-    }
+    el.confirmAnswerBtn.addEventListener("click", confirmCurrentAnswer);
+    el.nextQuestionBtn.addEventListener("click", goToNextStep);
 
-    const nameInputEl = getEl("playerNameInput");
-    if (nameInputEl) {
-      nameInputEl.addEventListener("input", updateFormStatus);
-      nameInputEl.addEventListener("change", updateFormStatus);
-    }
+    el.playAgainBtn.addEventListener("click", () => {
+      beginGame();
+    });
 
-    updateFormStatus();
+    el.backToStartBtn.addEventListener("click", () => {
+      stopTimer();
+      el.headerBadge.textContent = "Tempo total: 10:00";
+      validateStartInputs(false);
+      showScreen(el.startScreen);
+    });
+
+    // Estado inicial da validação ao carregar
+    validateStartInputs(false);
   </script>
 </body>
 </html>
